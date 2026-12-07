@@ -1,0 +1,13 @@
+Coleta ANS cenario 12, 2026-12-07 (13:29 a 14:41, horario de Brasilia)
+
+Placa: Raspberry Pi 4 8 GB, Bao, cenario 12 (VM0 monitor sem benchmarks, VM1 desligado, VM2 Linux ANS, VM3 Linux memhog)
+Clock: cerca de 600 MHz (sem arm_freq/force_turbo no config.txt; sgemm 4.1 GFLOPS, VGG16 completo 11.4 s no VM2)
+VM2: 1.75 GB identity-mapped em 0x80000000, sem cache coloring (contencao do VM3 pega L2 + DRAM)
+Rede: cabo direto Pi <-> adaptador USB RTL8153B (enxfc1928619d58), 1 Gbps. EEE ligado no inicio da coleta e desligado pelo Gabriel durante ela (0 retentativas de offload em todas as rodadas)
+Servidor: PC, torch 2.5.1+cpu, VGG16 vgg16-397923af.pth
+Cliente: torch 2.5.1 aarch64, python 3.10.8, 1 thread
+Calibracao (frontDelay): profiles/vgg16FrontEndDelay_vm2.pkl, feita em 2026-12-01 a 600 MHz
+Matriz: baseline, scenario_a (500/250/250), scenario_b (200/600/200), scenario_c (200/200/600), 3 repeticoes (seeds 1,2,3), 1000 frames, TAG=600mhz
+Codigo: branch 2-vms-linux @ 7d0eb15 com alteracoes nao commitadas (cenario 12 ANS)
+Observacao: nas rodadas de seed 3, o frame 2 tem est_delay_s = nan (sqrt de valor negativo por arredondamento no muLinUCB)
+Testes descartados (smoke test e rodada interrompida de 01/12): fora do repo, em ~/bolsa/artigo-rafael/dados_ans/2026-12-07_600mhz/results/old/

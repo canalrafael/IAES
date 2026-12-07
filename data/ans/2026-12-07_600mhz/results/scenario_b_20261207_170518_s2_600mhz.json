@@ -1,0 +1,93 @@
+{
+  "args": {
+    "ack_timeout": 5.0,
+    "dataset_dir": "models/dataset",
+    "host": "192.168.2.1",
+    "net_retries": 5,
+    "no_ipc": false,
+    "no_sync": false,
+    "out_dir": "/mnt/ans/results",
+    "port": 5005,
+    "profile": null,
+    "retry_wait": 2.0,
+    "scenario": "scenario_b",
+    "seed": 2,
+    "tag": "600mhz",
+    "total_frames": 1000,
+    "weights": "/mnt/ans/weights/vgg16-397923af.pth"
+  },
+  "end_wall": 1796663446.1702027,
+  "force_sample_frame_initial": 4.0,
+  "frames_done": 1000,
+  "front_delay_profile_s": [
+    0.0,
+    0.27258817199997337,
+    1.428148913799987,
+    1.5466185767000298,
+    2.122459365199984,
+    3.1786620517000075,
+    3.234136542400029,
+    3.7647234533999607,
+    4.997740430299996,
+    6.194830216700007,
+    6.226110974099993,
+    6.800110238499997,
+    8.073910291400011,
+    9.387568090700096,
+    9.38193576489989,
+    9.677027222199921,
+    9.93670368109997,
+    10.275947112400036,
+    10.259717730999956,
+    10.236128567999959,
+    11.045272970999985,
+    11.237310687999933,
+    11.274254830299924
+  ],
+  "machine": "aarch64",
+  "num_images": 1000,
+  "numpy": "1.26.4",
+  "phase_bounds": [
+    200,
+    800
+  ],
+  "profile_path": "/mnt/ans/profiles/vgg16FrontEndDelay_vm2.pkl",
+  "python": "3.10.8",
+  "run_id": "scenario_b_20261207_170518_s2_600mhz",
+  "start_wall": 1796663140.0356534,
+  "status": "done",
+  "top1_acc": 71.2,
+  "top5_acc": 89.4,
+  "torch": "2.5.1",
+  "transitions": [
+    {
+      "ack": true,
+      "enable": false,
+      "frame": 0,
+      "wait_s": 0.006900537000092299,
+      "wall": 1796663140.0698156
+    },
+    {
+      "ack": true,
+      "enable": true,
+      "frame": 201,
+      "wait_s": 0.06465068499983317,
+      "wall": 1796663233.065214
+    },
+    {
+      "ack": true,
+      "enable": false,
+      "frame": 801,
+      "wait_s": 0.06742433299996264,
+      "wall": 1796663402.6359358
+    },
+    {
+      "ack": true,
+      "enable": false,
+      "frame": 1000,
+      "wait_s": 0.0067250179999973625,
+      "wall": 1796663446.1700852
+    }
+  ],
+  "use_ipc": true
+}

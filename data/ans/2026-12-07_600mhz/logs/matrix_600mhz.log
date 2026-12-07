@@ -1,0 +1,578 @@
+=== rep 1/3 scenario baseline
+forceSampleFrame: 4.0
+run_id=baseline_20261207_162936_s1_600mhz frames=1000 scenario=baseline bounds=None ipc=True images=1000 profile=/mnt/ans/profiles/vgg16FrontEndDelay_vm2.pkl
+csv=/mnt/ans/results/baseline_20261207_162936_s1_600mhz.csv
+[nominal ] frame    1/1000 split  0 local     0.1ms offload   589.4ms server  569.0ms top1 0.0%
+[nominal ] frame   25/1000 split  0 local     0.1ms offload   347.5ms server  332.7ms top1 76.0%
+[nominal ] frame   50/1000 split  1 local   272.8ms offload   307.4ms server  136.6ms top1 78.0%
+[nominal ] frame   75/1000 split  0 local     0.1ms offload   237.8ms server  222.8ms top1 80.0%
+[nominal ] frame  100/1000 split  1 local   269.7ms offload   319.9ms server  145.9ms top1 76.0%
+[nominal ] frame  125/1000 split  0 local     0.1ms offload   157.5ms server  143.0ms top1 79.2%
+[nominal ] frame  150/1000 split  0 local     0.1ms offload   162.5ms server  148.1ms top1 78.7%
+[nominal ] frame  175/1000 split  0 local     0.1ms offload   173.5ms server  158.4ms top1 78.3%
+[nominal ] frame  200/1000 split  0 local     0.1ms offload   156.1ms server  142.1ms top1 78.5%
+[nominal ] frame  225/1000 split  0 local     0.1ms offload   228.5ms server  214.0ms top1 78.2%
+[nominal ] frame  250/1000 split  0 local     0.1ms offload   165.5ms server  150.9ms top1 77.2%
+[nominal ] frame  275/1000 split  0 local     0.1ms offload   276.4ms server  262.1ms top1 76.7%
+[nominal ] frame  300/1000 split  0 local     0.1ms offload   167.7ms server  153.5ms top1 77.0%
+[nominal ] frame  325/1000 split  0 local     0.1ms offload   162.2ms server  147.1ms top1 76.9%
+[nominal ] frame  350/1000 split  0 local     0.1ms offload   309.8ms server  295.2ms top1 75.4%
+[nominal ] frame  375/1000 split  0 local     0.1ms offload   159.4ms server  144.9ms top1 74.9%
+[nominal ] frame  400/1000 split  0 local     0.1ms offload   155.9ms server  141.4ms top1 74.0%
+[nominal ] frame  425/1000 split  0 local     0.1ms offload   157.7ms server  143.5ms top1 72.7%
+[nominal ] frame  450/1000 split  0 local     0.1ms offload   156.7ms server  142.2ms top1 72.2%
+[nominal ] frame  475/1000 split  0 local     0.1ms offload   159.3ms server  144.6ms top1 72.6%
+[nominal ] frame  500/1000 split  0 local     0.1ms offload   193.0ms server  178.7ms top1 71.8%
+[nominal ] frame  525/1000 split  0 local     0.1ms offload   156.5ms server  141.2ms top1 71.6%
+[nominal ] frame  550/1000 split  0 local     0.1ms offload   151.4ms server  137.5ms top1 71.8%
+[nominal ] frame  575/1000 split  0 local     0.1ms offload   167.7ms server  153.8ms top1 71.8%
+[nominal ] frame  600/1000 split  0 local     0.1ms offload   331.3ms server  317.1ms top1 71.2%
+[nominal ] frame  625/1000 split  0 local     0.1ms offload   294.1ms server  279.7ms top1 71.4%
+[nominal ] frame  650/1000 split  0 local     0.1ms offload   156.2ms server  142.1ms top1 71.4%
+[nominal ] frame  675/1000 split  1 local   268.5ms offload   305.5ms server  133.3ms top1 71.4%
+[nominal ] frame  700/1000 split  0 local     0.1ms offload   156.4ms server  142.2ms top1 71.4%
+[nominal ] frame  725/1000 split  0 local     0.1ms offload   272.1ms server  257.5ms top1 70.8%
+[nominal ] frame  750/1000 split  0 local     0.1ms offload   274.3ms server  260.6ms top1 71.2%
+[nominal ] frame  775/1000 split  0 local     0.1ms offload   169.1ms server  155.0ms top1 70.8%
+[nominal ] frame  800/1000 split  0 local     0.1ms offload   159.1ms server  144.7ms top1 71.0%
+[nominal ] frame  825/1000 split  0 local     0.1ms offload   157.0ms server  141.8ms top1 70.9%
+[nominal ] frame  850/1000 split  0 local     0.1ms offload   300.6ms server  286.3ms top1 70.6%
+[nominal ] frame  875/1000 split  0 local     0.1ms offload   239.4ms server  224.0ms top1 70.6%
+[nominal ] frame  900/1000 split  0 local     0.1ms offload   155.9ms server  141.0ms top1 70.6%
+[nominal ] frame  925/1000 split  0 local     0.1ms offload   158.9ms server  144.6ms top1 70.7%
+[nominal ] frame  950/1000 split  0 local     0.1ms offload   171.3ms server  156.6ms top1 71.1%
+[nominal ] frame  975/1000 split  0 local     0.1ms offload   160.2ms server  145.9ms top1 71.0%
+[nominal ] frame 1000/1000 split  0 local     0.1ms offload   223.2ms server  208.6ms top1 71.2%
+saved 1000 frames: /mnt/ans/results/baseline_20261207_162936_s1_600mhz.csv
+=== rep 1/3 scenario scenario_a
+forceSampleFrame: 4.0
+run_id=scenario_a_20261207_163549_s1_600mhz frames=1000 scenario=scenario_a bounds=(500, 750) ipc=True images=1000 profile=/mnt/ans/profiles/vgg16FrontEndDelay_vm2.pkl
+csv=/mnt/ans/results/scenario_a_20261207_163549_s1_600mhz.csv
+[nominal ] frame    1/1000 split  0 local     0.1ms offload   244.4ms server  224.8ms top1 0.0%
+[nominal ] frame   25/1000 split  0 local     0.1ms offload   159.5ms server  145.1ms top1 76.0%
+[nominal ] frame   50/1000 split  0 local     0.1ms offload   245.0ms server  226.6ms top1 78.0%
+[nominal ] frame   75/1000 split  0 local     0.1ms offload   170.4ms server  155.4ms top1 80.0%
+[nominal ] frame  100/1000 split  1 local   272.6ms offload   303.9ms server  134.0ms top1 76.0%
+[nominal ] frame  125/1000 split  0 local     0.1ms offload   161.8ms server  147.3ms top1 79.2%
+[nominal ] frame  150/1000 split  0 local     0.1ms offload   157.0ms server  142.6ms top1 78.7%
+[nominal ] frame  175/1000 split  0 local     0.1ms offload   158.6ms server  144.3ms top1 78.3%
+[nominal ] frame  200/1000 split  0 local     0.1ms offload   156.8ms server  142.7ms top1 78.5%
+[nominal ] frame  225/1000 split  0 local     0.1ms offload   157.9ms server  143.4ms top1 78.2%
+[nominal ] frame  250/1000 split  0 local     0.1ms offload   155.3ms server  140.7ms top1 77.2%
+[nominal ] frame  275/1000 split  0 local     0.1ms offload   160.1ms server  145.6ms top1 76.7%
+[nominal ] frame  300/1000 split  0 local     0.1ms offload   150.8ms server  136.5ms top1 77.0%
+[nominal ] frame  325/1000 split  0 local     0.1ms offload   157.3ms server  142.9ms top1 76.9%
+[nominal ] frame  350/1000 split  0 local     0.1ms offload   159.7ms server  145.2ms top1 75.4%
+[nominal ] frame  375/1000 split  0 local     0.1ms offload   154.6ms server  139.7ms top1 74.9%
+[nominal ] frame  400/1000 split  0 local     0.1ms offload   156.4ms server  142.0ms top1 74.0%
+[nominal ] frame  425/1000 split  0 local     0.1ms offload   154.6ms server  139.6ms top1 72.7%
+[nominal ] frame  450/1000 split  0 local     0.1ms offload   156.0ms server  141.6ms top1 72.2%
+[nominal ] frame  475/1000 split  0 local     0.1ms offload   166.9ms server  147.7ms top1 72.6%
+[nominal ] frame  500/1000 split  0 local     0.1ms offload   152.0ms server  137.4ms top1 71.8%
+[transition] frame 501 -> attack (ack=True, 0.24s)
+[attack  ] frame  525/1000 split  0 local     0.3ms offload   165.7ms server  142.7ms top1 71.6%
+[attack  ] frame  550/1000 split  0 local     0.2ms offload   161.6ms server  140.6ms top1 71.8%
+[attack  ] frame  575/1000 split  0 local     0.2ms offload   166.2ms server  144.2ms top1 71.8%
+[attack  ] frame  600/1000 split  0 local     0.2ms offload   167.4ms server  145.6ms top1 71.2%
+[attack  ] frame  625/1000 split  1 local   392.8ms offload   374.9ms server  135.8ms top1 71.4%
+[attack  ] frame  650/1000 split  0 local     0.2ms offload   165.0ms server  142.9ms top1 71.4%
+[attack  ] frame  675/1000 split  0 local     0.2ms offload   165.8ms server  145.7ms top1 71.4%
+[attack  ] frame  700/1000 split  0 local     0.2ms offload   161.9ms server  140.9ms top1 71.4%
+[attack  ] frame  725/1000 split  0 local     0.3ms offload   168.5ms server  144.5ms top1 70.8%
+[attack  ] frame  750/1000 split  0 local     0.2ms offload   163.7ms server  141.4ms top1 71.2%
+[transition] frame 751 -> recovery (ack=True, 0.13s)
+[recovery] frame  775/1000 split  0 local     0.1ms offload   156.1ms server  141.4ms top1 70.8%
+[recovery] frame  800/1000 split  0 local     0.1ms offload   154.3ms server  140.1ms top1 71.0%
+[recovery] frame  825/1000 split  0 local     0.1ms offload   155.6ms server  140.3ms top1 70.9%
+[recovery] frame  850/1000 split  0 local     0.1ms offload   157.1ms server  142.5ms top1 70.6%
+[recovery] frame  875/1000 split  0 local     0.1ms offload   156.4ms server  141.2ms top1 70.6%
+[recovery] frame  900/1000 split  0 local     0.1ms offload   155.6ms server  141.0ms top1 70.6%
+[recovery] frame  925/1000 split  0 local     0.1ms offload   157.2ms server  142.5ms top1 70.7%
+[recovery] frame  950/1000 split  0 local     0.1ms offload   158.0ms server  143.6ms top1 71.1%
+[recovery] frame  975/1000 split  0 local     0.1ms offload   156.5ms server  142.0ms top1 71.0%
+[recovery] frame 1000/1000 split  0 local     0.1ms offload   155.1ms server  140.5ms top1 71.2%
+saved 1000 frames: /mnt/ans/results/scenario_a_20261207_163549_s1_600mhz.csv
+=== rep 1/3 scenario scenario_b
+forceSampleFrame: 4.0
+run_id=scenario_b_20261207_164141_s1_600mhz frames=1000 scenario=scenario_b bounds=(200, 800) ipc=True images=1000 profile=/mnt/ans/profiles/vgg16FrontEndDelay_vm2.pkl
+csv=/mnt/ans/results/scenario_b_20261207_164141_s1_600mhz.csv
+[nominal ] frame    1/1000 split  0 local     0.1ms offload   277.6ms server  255.6ms top1 0.0%
+[nominal ] frame   25/1000 split  0 local     0.1ms offload   157.6ms server  143.2ms top1 76.0%
+[nominal ] frame   50/1000 split  0 local     0.1ms offload   159.3ms server  144.8ms top1 78.0%
+[nominal ] frame   75/1000 split  0 local     0.1ms offload   161.5ms server  146.8ms top1 80.0%
+[nominal ] frame  100/1000 split  0 local     0.1ms offload   160.6ms server  146.2ms top1 76.0%
+[nominal ] frame  125/1000 split  0 local     0.1ms offload   157.7ms server  143.0ms top1 79.2%
+[nominal ] frame  150/1000 split  0 local     0.1ms offload   156.4ms server  141.7ms top1 78.7%
+[nominal ] frame  175/1000 split  0 local     0.1ms offload   162.6ms server  148.0ms top1 78.3%
+[nominal ] frame  200/1000 split  0 local     0.1ms offload   297.2ms server  282.5ms top1 78.5%
+[transition] frame 201 -> attack (ack=True, 0.24s)
+[attack  ] frame  225/1000 split  0 local     0.2ms offload   172.1ms server  147.2ms top1 78.2%
+[attack  ] frame  250/1000 split  0 local     0.2ms offload   163.6ms server  141.7ms top1 77.2%
+[attack  ] frame  275/1000 split  0 local     0.2ms offload   169.1ms server  147.7ms top1 76.7%
+[attack  ] frame  300/1000 split  0 local     0.1ms offload   164.5ms server  144.6ms top1 77.0%
+[attack  ] frame  325/1000 split  0 local     0.2ms offload   168.3ms server  146.9ms top1 76.9%
+[attack  ] frame  350/1000 split  0 local     0.1ms offload   174.4ms server  152.7ms top1 75.4%
+[attack  ] frame  375/1000 split  0 local     0.2ms offload   164.2ms server  142.1ms top1 74.9%
+[attack  ] frame  400/1000 split  1 local   380.2ms offload   352.0ms server  119.1ms top1 74.0%
+[attack  ] frame  425/1000 split  0 local     0.2ms offload   168.2ms server  147.7ms top1 72.7%
+[attack  ] frame  450/1000 split  0 local     0.2ms offload   169.8ms server  151.1ms top1 72.2%
+[attack  ] frame  475/1000 split  0 local     0.2ms offload   168.8ms server  146.8ms top1 72.6%
+[attack  ] frame  500/1000 split  0 local     0.2ms offload   167.0ms server  145.9ms top1 71.8%
+[attack  ] frame  525/1000 split  0 local     0.4ms offload   167.3ms server  144.8ms top1 71.6%
+[attack  ] frame  550/1000 split  0 local     0.3ms offload   169.5ms server  146.8ms top1 71.8%
+[attack  ] frame  575/1000 split  0 local     0.3ms offload   168.2ms server  143.9ms top1 71.8%
+[attack  ] frame  600/1000 split  0 local     0.2ms offload   166.4ms server  144.6ms top1 71.2%
+[attack  ] frame  625/1000 split  0 local     0.3ms offload   165.6ms server  143.5ms top1 71.4%
+[attack  ] frame  650/1000 split  0 local     0.3ms offload   173.7ms server  145.9ms top1 71.4%
+[attack  ] frame  675/1000 split  0 local     0.3ms offload   167.2ms server  144.7ms top1 71.4%
+[attack  ] frame  700/1000 split  0 local     0.2ms offload   162.2ms server  140.8ms top1 71.4%
+[attack  ] frame  725/1000 split  0 local     0.2ms offload   161.3ms server  140.1ms top1 70.8%
+[attack  ] frame  750/1000 split  0 local     0.3ms offload   162.8ms server  142.3ms top1 71.2%
+[attack  ] frame  775/1000 split  0 local     0.2ms offload   175.0ms server  152.4ms top1 70.8%
+[attack  ] frame  800/1000 split  0 local     0.2ms offload   170.3ms server  145.7ms top1 71.0%
+[transition] frame 801 -> recovery (ack=True, 0.26s)
+[recovery] frame  825/1000 split  0 local     0.1ms offload   158.0ms server  143.6ms top1 70.9%
+[recovery] frame  850/1000 split  0 local     0.1ms offload   270.5ms server  255.9ms top1 70.6%
+[recovery] frame  875/1000 split  0 local     0.1ms offload   156.4ms server  141.7ms top1 70.6%
+[recovery] frame  900/1000 split  0 local     0.1ms offload   155.2ms server  138.2ms top1 70.6%
+[recovery] frame  925/1000 split  0 local     0.1ms offload   156.2ms server  141.6ms top1 70.7%
+[recovery] frame  950/1000 split  0 local     0.1ms offload   161.5ms server  146.9ms top1 71.1%
+[recovery] frame  975/1000 split  0 local     0.1ms offload   165.1ms server  150.9ms top1 71.0%
+[recovery] frame 1000/1000 split  0 local     0.1ms offload   155.3ms server  140.4ms top1 71.2%
+saved 1000 frames: /mnt/ans/results/scenario_b_20261207_164141_s1_600mhz.csv
+=== rep 1/3 scenario scenario_c
+forceSampleFrame: 4.0
+run_id=scenario_c_20261207_164750_s1_600mhz frames=1000 scenario=scenario_c bounds=(200, 400) ipc=True images=1000 profile=/mnt/ans/profiles/vgg16FrontEndDelay_vm2.pkl
+csv=/mnt/ans/results/scenario_c_20261207_164750_s1_600mhz.csv
+[nominal ] frame    1/1000 split  0 local     0.1ms offload   279.6ms server  257.9ms top1 0.0%
+[nominal ] frame   25/1000 split  0 local     0.1ms offload   160.3ms server  141.4ms top1 76.0%
+[nominal ] frame   50/1000 split  0 local     0.1ms offload   151.7ms server  137.1ms top1 78.0%
+[nominal ] frame   75/1000 split  0 local     0.1ms offload   197.6ms server  183.1ms top1 80.0%
+[nominal ] frame  100/1000 split  0 local     0.1ms offload   153.0ms server  138.3ms top1 76.0%
+[nominal ] frame  125/1000 split  0 local     0.1ms offload   147.6ms server  133.1ms top1 79.2%
+[nominal ] frame  150/1000 split  0 local     0.1ms offload   154.1ms server  139.2ms top1 78.7%
+[nominal ] frame  175/1000 split  0 local     0.1ms offload   151.5ms server  137.1ms top1 78.3%
+[nominal ] frame  200/1000 split  0 local     0.1ms offload   152.3ms server  137.3ms top1 78.5%
+[transition] frame 201 -> attack (ack=True, 0.12s)
+[attack  ] frame  225/1000 split  0 local     0.1ms offload   163.0ms server  141.4ms top1 78.2%
+[attack  ] frame  250/1000 split  0 local     0.2ms offload   161.2ms server  138.0ms top1 77.2%
+[attack  ] frame  275/1000 split  0 local     0.2ms offload   153.8ms server  132.8ms top1 76.7%
+[attack  ] frame  300/1000 split  0 local     0.3ms offload   155.9ms server  133.5ms top1 77.0%
+[attack  ] frame  325/1000 split  0 local     0.2ms offload   170.4ms server  148.3ms top1 76.9%
+[attack  ] frame  350/1000 split  1 local   377.2ms offload   364.6ms server  137.2ms top1 75.4%
+[attack  ] frame  375/1000 split  0 local     0.3ms offload   168.9ms server  147.4ms top1 74.9%
+[attack  ] frame  400/1000 split  0 local     0.2ms offload   170.4ms server  147.7ms top1 74.0%
+[transition] frame 401 -> recovery (ack=True, 0.25s)
+[recovery] frame  425/1000 split  0 local     0.1ms offload   151.3ms server  136.8ms top1 72.7%
+[recovery] frame  450/1000 split  0 local     0.1ms offload   145.2ms server  130.5ms top1 72.2%
+[recovery] frame  475/1000 split  0 local     0.1ms offload   147.3ms server  133.0ms top1 72.6%
+[recovery] frame  500/1000 split  0 local     0.1ms offload   413.0ms server  398.7ms top1 71.8%
+[recovery] frame  525/1000 split  0 local     0.1ms offload   147.8ms server  132.9ms top1 71.6%
+[recovery] frame  550/1000 split  0 local     0.1ms offload   147.6ms server  133.1ms top1 71.8%
+[recovery] frame  575/1000 split  0 local     0.1ms offload   152.4ms server  137.6ms top1 71.8%
+[recovery] frame  600/1000 split  0 local     0.1ms offload   145.5ms server  130.6ms top1 71.2%
+[recovery] frame  625/1000 split  0 local     0.1ms offload   151.5ms server  136.6ms top1 71.4%
+[recovery] frame  650/1000 split  0 local     0.1ms offload   153.7ms server  139.3ms top1 71.4%
+[recovery] frame  675/1000 split  0 local     0.1ms offload   153.6ms server  137.7ms top1 71.4%
+[recovery] frame  700/1000 split  0 local     0.1ms offload   149.9ms server  135.4ms top1 71.4%
+[recovery] frame  725/1000 split  0 local     0.1ms offload   149.6ms server  134.3ms top1 70.8%
+[recovery] frame  750/1000 split  0 local     0.1ms offload   146.6ms server  132.2ms top1 71.2%
+[recovery] frame  775/1000 split  0 local     0.1ms offload   150.4ms server  135.9ms top1 70.8%
+[recovery] frame  800/1000 split  1 local   271.2ms offload   298.3ms server  133.4ms top1 71.0%
+[recovery] frame  825/1000 split  0 local     0.1ms offload   153.0ms server  138.4ms top1 70.9%
+[recovery] frame  850/1000 split  0 local     0.1ms offload   147.0ms server  132.4ms top1 70.6%
+[recovery] frame  875/1000 split  0 local     0.1ms offload   146.1ms server  131.7ms top1 70.6%
+[recovery] frame  900/1000 split  0 local     0.1ms offload   149.8ms server  134.6ms top1 70.6%
+[recovery] frame  925/1000 split  0 local     0.1ms offload   294.8ms server  280.0ms top1 70.7%
+[recovery] frame  950/1000 split  0 local     0.1ms offload   150.7ms server  136.5ms top1 71.1%
+[recovery] frame  975/1000 split  0 local     0.1ms offload   148.3ms server  133.3ms top1 71.0%
+[recovery] frame 1000/1000 split  0 local     0.1ms offload   150.0ms server  135.5ms top1 71.2%
+saved 1000 frames: /mnt/ans/results/scenario_c_20261207_164750_s1_600mhz.csv
+=== rep 2/3 scenario baseline
+forceSampleFrame: 4.0
+run_id=baseline_20261207_165341_s2_600mhz frames=1000 scenario=baseline bounds=None ipc=True images=1000 profile=/mnt/ans/profiles/vgg16FrontEndDelay_vm2.pkl
+csv=/mnt/ans/results/baseline_20261207_165341_s2_600mhz.csv
+[nominal ] frame    1/1000 split  0 local     0.1ms offload   260.9ms server  240.5ms top1 0.0%
+[nominal ] frame   25/1000 split  0 local     0.1ms offload   223.1ms server  204.3ms top1 76.0%
+[nominal ] frame   50/1000 split  0 local     0.1ms offload   157.2ms server  143.0ms top1 78.0%
+[nominal ] frame   75/1000 split  3 local  1558.5ms offload   200.4ms server  141.6ms top1 80.0%
+[nominal ] frame  100/1000 split  0 local     0.1ms offload   165.7ms server  150.6ms top1 76.0%
+[nominal ] frame  125/1000 split  0 local     0.1ms offload   155.7ms server  141.1ms top1 79.2%
+[nominal ] frame  150/1000 split  1 local   270.2ms offload   317.6ms server  137.1ms top1 78.7%
+[nominal ] frame  175/1000 split  1 local   271.4ms offload   306.3ms server  134.2ms top1 78.3%
+[nominal ] frame  200/1000 split  0 local     0.1ms offload   155.5ms server  141.2ms top1 78.5%
+[nominal ] frame  225/1000 split  0 local     0.1ms offload   156.3ms server  142.0ms top1 78.2%
+[nominal ] frame  250/1000 split  0 local     0.1ms offload   157.7ms server  143.2ms top1 77.2%
+[nominal ] frame  275/1000 split  0 local     0.1ms offload   160.1ms server  145.5ms top1 76.7%
+[nominal ] frame  300/1000 split  0 local     0.1ms offload   154.5ms server  140.1ms top1 77.0%
+[nominal ] frame  325/1000 split  0 local     0.1ms offload   159.3ms server  144.8ms top1 76.9%
+[nominal ] frame  350/1000 split  1 local   258.3ms offload   330.1ms server  148.8ms top1 75.4%
+[nominal ] frame  375/1000 split  0 local     0.1ms offload   158.1ms server  143.3ms top1 74.9%
+[nominal ] frame  400/1000 split  0 local     0.1ms offload   157.8ms server  143.0ms top1 74.0%
+[nominal ] frame  425/1000 split  0 local     0.1ms offload   154.1ms server  139.3ms top1 72.7%
+[nominal ] frame  450/1000 split  0 local     0.1ms offload   156.4ms server  141.7ms top1 72.2%
+[nominal ] frame  475/1000 split  0 local     0.1ms offload   160.8ms server  141.9ms top1 72.6%
+[nominal ] frame  500/1000 split  1 local   269.9ms offload   313.5ms server  136.4ms top1 71.8%
+[nominal ] frame  525/1000 split  0 local     0.1ms offload   155.2ms server  140.0ms top1 71.6%
+[nominal ] frame  550/1000 split  0 local     0.1ms offload   155.7ms server  141.3ms top1 71.8%
+[nominal ] frame  575/1000 split  0 local     0.1ms offload   155.2ms server  140.4ms top1 71.8%
+[nominal ] frame  600/1000 split  0 local     0.1ms offload   270.1ms server  255.6ms top1 71.2%
+[nominal ] frame  625/1000 split  0 local     0.1ms offload   151.1ms server  136.8ms top1 71.4%
+[nominal ] frame  650/1000 split  0 local     0.1ms offload   156.1ms server  141.2ms top1 71.4%
+[nominal ] frame  675/1000 split  0 local     0.1ms offload   156.8ms server  142.0ms top1 71.4%
+[nominal ] frame  700/1000 split  0 local     0.1ms offload   154.9ms server  140.6ms top1 71.4%
+[nominal ] frame  725/1000 split  1 local   266.3ms offload   304.1ms server  133.3ms top1 70.8%
+[nominal ] frame  750/1000 split  0 local     0.1ms offload   155.1ms server  140.6ms top1 71.2%
+[nominal ] frame  775/1000 split  0 local     0.1ms offload   180.2ms server  165.5ms top1 70.8%
+[nominal ] frame  800/1000 split  0 local     0.1ms offload   170.6ms server  155.6ms top1 71.0%
+[nominal ] frame  825/1000 split  0 local     0.1ms offload   155.3ms server  140.5ms top1 70.9%
+[nominal ] frame  850/1000 split  0 local     0.1ms offload   156.0ms server  141.7ms top1 70.6%
+[nominal ] frame  875/1000 split  0 local     0.1ms offload   154.8ms server  140.2ms top1 70.6%
+[nominal ] frame  900/1000 split  0 local     0.1ms offload   158.6ms server  142.1ms top1 70.6%
+[nominal ] frame  925/1000 split  0 local     0.1ms offload   155.4ms server  140.9ms top1 70.7%
+[nominal ] frame  950/1000 split  0 local     0.1ms offload   155.9ms server  141.3ms top1 71.1%
+[nominal ] frame  975/1000 split  0 local     0.1ms offload   166.8ms server  146.4ms top1 71.0%
+[nominal ] frame 1000/1000 split  0 local     0.1ms offload   154.8ms server  139.6ms top1 71.2%
+saved 1000 frames: /mnt/ans/results/baseline_20261207_165341_s2_600mhz.csv
+=== rep 2/3 scenario scenario_a
+forceSampleFrame: 4.0
+run_id=scenario_a_20261207_165922_s2_600mhz frames=1000 scenario=scenario_a bounds=(500, 750) ipc=True images=1000 profile=/mnt/ans/profiles/vgg16FrontEndDelay_vm2.pkl
+csv=/mnt/ans/results/scenario_a_20261207_165922_s2_600mhz.csv
+[nominal ] frame    1/1000 split  0 local     0.1ms offload   268.7ms server  246.5ms top1 0.0%
+[nominal ] frame   25/1000 split  0 local     0.1ms offload   266.3ms server  252.1ms top1 76.0%
+[nominal ] frame   50/1000 split  1 local   273.5ms offload   290.0ms server  118.9ms top1 78.0%
+[nominal ] frame   75/1000 split  0 local     0.1ms offload   170.2ms server  155.9ms top1 80.0%
+[nominal ] frame  100/1000 split  0 local     0.1ms offload   156.9ms server  142.0ms top1 76.0%
+[nominal ] frame  125/1000 split  0 local     0.1ms offload   156.1ms server  141.4ms top1 79.2%
+[nominal ] frame  150/1000 split  1 local   276.8ms offload   310.2ms server  136.7ms top1 78.7%
+[nominal ] frame  175/1000 split  0 local     0.1ms offload   158.4ms server  144.1ms top1 78.3%
+[nominal ] frame  200/1000 split  0 local     0.1ms offload   157.3ms server  142.4ms top1 78.5%
+[nominal ] frame  225/1000 split  0 local     0.1ms offload   157.6ms server  142.8ms top1 78.2%
+[nominal ] frame  250/1000 split  0 local     0.1ms offload   194.3ms server  180.4ms top1 77.2%
+[nominal ] frame  275/1000 split  0 local     0.1ms offload   159.8ms server  144.9ms top1 76.7%
+[nominal ] frame  300/1000 split  0 local     0.1ms offload   153.3ms server  138.6ms top1 77.0%
+[nominal ] frame  325/1000 split  0 local     0.1ms offload   157.1ms server  142.8ms top1 76.9%
+[nominal ] frame  350/1000 split  0 local     0.1ms offload   163.4ms server  148.6ms top1 75.4%
+[nominal ] frame  375/1000 split  0 local     0.1ms offload   158.2ms server  143.1ms top1 74.9%
+[nominal ] frame  400/1000 split  0 local     0.1ms offload   156.1ms server  140.7ms top1 74.0%
+[nominal ] frame  425/1000 split  0 local     0.1ms offload   155.4ms server  140.9ms top1 72.7%
+[nominal ] frame  450/1000 split  0 local     0.1ms offload   158.2ms server  143.2ms top1 72.2%
+[nominal ] frame  475/1000 split  0 local     0.1ms offload   153.3ms server  138.8ms top1 72.6%
+[nominal ] frame  500/1000 split  0 local     0.1ms offload   151.8ms server  137.2ms top1 71.8%
+[transition] frame 501 -> attack (ack=True, 0.06s)
+[attack  ] frame  525/1000 split  0 local     0.1ms offload   163.1ms server  142.6ms top1 71.6%
+[attack  ] frame  550/1000 split  0 local     0.2ms offload   164.6ms server  143.5ms top1 71.8%
+[attack  ] frame  575/1000 split  0 local     0.2ms offload   281.3ms server  260.8ms top1 71.8%
+[attack  ] frame  600/1000 split  0 local     0.2ms offload   164.6ms server  142.5ms top1 71.2%
+[attack  ] frame  625/1000 split  1 local   404.6ms offload   424.4ms server  178.8ms top1 71.4%
+[attack  ] frame  650/1000 split  0 local     0.3ms offload   165.8ms server  141.0ms top1 71.4%
+[attack  ] frame  675/1000 split  0 local     0.2ms offload   169.5ms server  146.7ms top1 71.4%
+[attack  ] frame  700/1000 split  0 local     0.3ms offload   168.1ms server  145.1ms top1 71.4%
+[attack  ] frame  725/1000 split  0 local     0.2ms offload   167.5ms server  146.5ms top1 70.8%
+[attack  ] frame  750/1000 split  0 local     0.2ms offload   171.4ms server  146.6ms top1 71.2%
+[transition] frame 751 -> recovery (ack=True, 0.25s)
+[recovery] frame  775/1000 split  0 local     0.1ms offload   169.3ms server  154.2ms top1 70.8%
+[recovery] frame  800/1000 split  0 local     0.1ms offload   157.2ms server  142.5ms top1 71.0%
+[recovery] frame  825/1000 split  0 local     0.1ms offload   154.1ms server  139.8ms top1 70.9%
+[recovery] frame  850/1000 split  0 local     0.1ms offload   158.2ms server  143.6ms top1 70.6%
+[recovery] frame  875/1000 split  1 local   266.7ms offload   306.3ms server  132.9ms top1 70.6%
+[recovery] frame  900/1000 split  0 local     0.1ms offload   156.2ms server  141.7ms top1 70.6%
+[recovery] frame  925/1000 split  0 local     0.1ms offload   156.9ms server  142.4ms top1 70.7%
+[recovery] frame  950/1000 split  0 local     0.1ms offload   155.2ms server  140.2ms top1 71.1%
+[recovery] frame  975/1000 split  0 local     0.1ms offload   160.1ms server  144.2ms top1 71.0%
+[recovery] frame 1000/1000 split  0 local     0.1ms offload   156.7ms server  142.0ms top1 71.2%
+saved 1000 frames: /mnt/ans/results/scenario_a_20261207_165922_s2_600mhz.csv
+=== rep 2/3 scenario scenario_b
+forceSampleFrame: 4.0
+run_id=scenario_b_20261207_170518_s2_600mhz frames=1000 scenario=scenario_b bounds=(200, 800) ipc=True images=1000 profile=/mnt/ans/profiles/vgg16FrontEndDelay_vm2.pkl
+csv=/mnt/ans/results/scenario_b_20261207_170518_s2_600mhz.csv
+[nominal ] frame    1/1000 split  0 local     0.1ms offload   239.1ms server  219.4ms top1 0.0%
+[nominal ] frame   25/1000 split  0 local     0.1ms offload   156.8ms server  142.5ms top1 76.0%
+[nominal ] frame   50/1000 split  0 local     0.1ms offload   162.9ms server  147.5ms top1 78.0%
+[nominal ] frame   75/1000 split  1 local   272.1ms offload   307.0ms server  135.8ms top1 80.0%
+[nominal ] frame  100/1000 split  0 local     0.1ms offload   199.1ms server  184.2ms top1 76.0%
+[nominal ] frame  125/1000 split  0 local     0.1ms offload   408.3ms server  393.4ms top1 79.2%
+[nominal ] frame  150/1000 split  1 local   272.4ms offload   339.2ms server  161.0ms top1 78.7%
+[nominal ] frame  175/1000 split  0 local     0.1ms offload   154.7ms server  140.1ms top1 78.3%
+[nominal ] frame  200/1000 split  0 local     0.1ms offload   258.6ms server  243.5ms top1 78.5%
+[transition] frame 201 -> attack (ack=True, 0.06s)
+[attack  ] frame  225/1000 split  0 local     0.2ms offload   168.2ms server  147.4ms top1 78.2%
+[attack  ] frame  250/1000 split  0 local     0.2ms offload   169.2ms server  147.0ms top1 77.2%
+[attack  ] frame  275/1000 split  0 local     0.2ms offload   165.0ms server  142.6ms top1 76.7%
+[attack  ] frame  300/1000 split  0 local     0.3ms offload   171.0ms server  146.4ms top1 77.0%
+[attack  ] frame  325/1000 split  0 local     0.2ms offload   323.5ms server  301.6ms top1 76.9%
+[attack  ] frame  350/1000 split  0 local     0.2ms offload   165.1ms server  141.5ms top1 75.4%
+[attack  ] frame  375/1000 split  0 local     0.3ms offload   171.1ms server  146.3ms top1 74.9%
+[attack  ] frame  400/1000 split  0 local     0.3ms offload   166.6ms server  142.7ms top1 74.0%
+[attack  ] frame  425/1000 split  0 local     0.3ms offload   169.2ms server  144.3ms top1 72.7%
+[attack  ] frame  450/1000 split  0 local     0.2ms offload   165.8ms server  144.8ms top1 72.2%
+[attack  ] frame  475/1000 split  0 local     0.2ms offload   164.6ms server  140.8ms top1 72.6%
+[attack  ] frame  500/1000 split  0 local     0.3ms offload   162.6ms server  141.4ms top1 71.8%
+[attack  ] frame  525/1000 split  0 local     0.2ms offload   163.3ms server  142.3ms top1 71.6%
+[attack  ] frame  550/1000 split  0 local     0.2ms offload   167.5ms server  144.8ms top1 71.8%
+[attack  ] frame  575/1000 split  0 local     0.3ms offload   162.7ms server  141.5ms top1 71.8%
+[attack  ] frame  600/1000 split  0 local     0.2ms offload   170.5ms server  145.4ms top1 71.2%
+[attack  ] frame  625/1000 split  1 local   396.7ms offload   377.6ms server  138.9ms top1 71.4%
+[attack  ] frame  650/1000 split  0 local     0.2ms offload   177.1ms server  155.8ms top1 71.4%
+[attack  ] frame  675/1000 split  0 local     0.2ms offload   171.0ms server  146.0ms top1 71.4%
+[attack  ] frame  700/1000 split  0 local     0.2ms offload   170.0ms server  144.7ms top1 71.4%
+[attack  ] frame  725/1000 split  0 local     0.2ms offload   165.0ms server  144.0ms top1 70.8%
+[attack  ] frame  750/1000 split  0 local     0.1ms offload   166.3ms server  144.7ms top1 71.2%
+[attack  ] frame  775/1000 split  0 local     0.2ms offload   161.7ms server  138.7ms top1 70.8%
+[attack  ] frame  800/1000 split  0 local     0.2ms offload   160.5ms server  139.3ms top1 71.0%
+[transition] frame 801 -> recovery (ack=True, 0.07s)
+[recovery] frame  825/1000 split  0 local     0.1ms offload   155.0ms server  140.5ms top1 70.9%
+[recovery] frame  850/1000 split  0 local     0.1ms offload   197.2ms server  178.2ms top1 70.6%
+[recovery] frame  875/1000 split  0 local     0.1ms offload   148.1ms server  133.5ms top1 70.6%
+[recovery] frame  900/1000 split  0 local     0.1ms offload   148.1ms server  133.5ms top1 70.6%
+[recovery] frame  925/1000 split  0 local     0.1ms offload   154.9ms server  140.0ms top1 70.7%
+[recovery] frame  950/1000 split  0 local     0.1ms offload   155.6ms server  141.0ms top1 71.1%
+[recovery] frame  975/1000 split  0 local     0.1ms offload   149.9ms server  135.6ms top1 71.0%
+[recovery] frame 1000/1000 split  0 local     0.1ms offload   149.7ms server  135.0ms top1 71.2%
+saved 1000 frames: /mnt/ans/results/scenario_b_20261207_170518_s2_600mhz.csv
+=== rep 2/3 scenario scenario_c
+forceSampleFrame: 4.0
+run_id=scenario_c_20261207_171122_s2_600mhz frames=1000 scenario=scenario_c bounds=(200, 400) ipc=True images=1000 profile=/mnt/ans/profiles/vgg16FrontEndDelay_vm2.pkl
+csv=/mnt/ans/results/scenario_c_20261207_171122_s2_600mhz.csv
+[nominal ] frame    1/1000 split  0 local     0.1ms offload   338.4ms server  315.6ms top1 0.0%
+[nominal ] frame   25/1000 split  0 local     0.1ms offload   152.9ms server  138.6ms top1 76.0%
+[nominal ] frame   50/1000 split  0 local     0.1ms offload   155.0ms server  140.6ms top1 78.0%
+[nominal ] frame   75/1000 split  1 local   263.6ms offload   310.9ms server  143.6ms top1 80.0%
+[nominal ] frame  100/1000 split  0 local     0.1ms offload   197.8ms server  183.3ms top1 76.0%
+[nominal ] frame  125/1000 split  0 local     0.1ms offload   155.9ms server  141.2ms top1 79.2%
+[nominal ] frame  150/1000 split  1 local   271.9ms offload   404.1ms server  230.5ms top1 78.7%
+[nominal ] frame  175/1000 split  0 local     0.1ms offload   154.4ms server  139.8ms top1 78.3%
+[nominal ] frame  200/1000 split  0 local     0.1ms offload   156.1ms server  141.8ms top1 78.5%
+[transition] frame 201 -> attack (ack=True, 0.12s)
+[attack  ] frame  225/1000 split  0 local     0.2ms offload   166.8ms server  145.4ms top1 78.2%
+[attack  ] frame  250/1000 split  0 local     0.2ms offload   167.0ms server  145.4ms top1 77.2%
+[attack  ] frame  275/1000 split  0 local     0.2ms offload   167.7ms server  147.1ms top1 76.7%
+[attack  ] frame  300/1000 split  0 local     0.1ms offload   162.6ms server  142.8ms top1 77.0%
+[attack  ] frame  325/1000 split  0 local     0.2ms offload   168.0ms server  146.3ms top1 76.9%
+[attack  ] frame  350/1000 split  0 local     0.2ms offload   169.1ms server  149.3ms top1 75.4%
+[attack  ] frame  375/1000 split  0 local     0.2ms offload   160.7ms server  140.7ms top1 74.9%
+[attack  ] frame  400/1000 split  1 local   394.2ms offload   376.1ms server  137.9ms top1 74.0%
+[transition] frame 401 -> recovery (ack=True, 0.20s)
+[recovery] frame  425/1000 split  0 local     0.1ms offload   206.5ms server  191.5ms top1 72.7%
+[recovery] frame  450/1000 split  0 local     0.1ms offload   154.4ms server  139.5ms top1 72.2%
+[recovery] frame  475/1000 split  0 local     0.1ms offload   156.5ms server  142.1ms top1 72.6%
+[recovery] frame  500/1000 split  0 local     0.1ms offload   151.7ms server  137.1ms top1 71.8%
+[recovery] frame  525/1000 split  0 local     0.1ms offload   157.3ms server  142.6ms top1 71.6%
+[recovery] frame  550/1000 split  0 local     0.2ms offload   154.8ms server  140.5ms top1 71.8%
+[recovery] frame  575/1000 split  0 local     0.1ms offload   153.5ms server  139.0ms top1 71.8%
+[recovery] frame  600/1000 split  0 local     0.1ms offload   171.8ms server  157.0ms top1 71.2%
+[recovery] frame  625/1000 split  0 local     0.1ms offload   154.1ms server  139.8ms top1 71.4%
+[recovery] frame  650/1000 split  0 local     0.1ms offload   154.1ms server  139.9ms top1 71.4%
+[recovery] frame  675/1000 split  0 local     0.1ms offload   150.9ms server  135.8ms top1 71.4%
+[recovery] frame  700/1000 split  0 local     0.1ms offload   153.3ms server  138.5ms top1 71.4%
+[recovery] frame  725/1000 split  0 local     0.1ms offload   152.0ms server  137.0ms top1 70.8%
+[recovery] frame  750/1000 split  0 local     0.1ms offload   158.0ms server  143.8ms top1 71.2%
+[recovery] frame  775/1000 split  0 local     0.1ms offload   156.1ms server  141.6ms top1 70.8%
+[recovery] frame  800/1000 split  0 local     0.1ms offload   156.7ms server  141.5ms top1 71.0%
+[recovery] frame  825/1000 split  0 local     0.1ms offload   156.7ms server  141.8ms top1 70.9%
+[recovery] frame  850/1000 split  0 local     0.1ms offload   157.1ms server  142.4ms top1 70.6%
+[recovery] frame  875/1000 split  0 local     0.1ms offload   154.6ms server  139.8ms top1 70.6%
+[recovery] frame  900/1000 split  0 local     0.1ms offload   153.5ms server  138.0ms top1 70.6%
+[recovery] frame  925/1000 split  0 local     0.1ms offload   157.0ms server  141.9ms top1 70.7%
+[recovery] frame  950/1000 split  0 local     0.1ms offload   155.2ms server  140.9ms top1 71.1%
+[recovery] frame  975/1000 split  0 local     0.1ms offload   156.2ms server  141.1ms top1 71.0%
+[recovery] frame 1000/1000 split  0 local     0.1ms offload   155.0ms server  140.4ms top1 71.2%
+saved 1000 frames: /mnt/ans/results/scenario_c_20261207_171122_s2_600mhz.csv
+=== rep 3/3 scenario baseline
+/mnt/ans/ans/muLinUCB.py:77: RuntimeWarning: invalid value encountered in sqrt
+  temp_2 = self.alpha * np.sqrt((1 - L) * np.matmul(np.matmul(x_1.T, A_inv), x_2))
+forceSampleFrame: 4.0
+run_id=baseline_20261207_171715_s3_600mhz frames=1000 scenario=baseline bounds=None ipc=True images=1000 profile=/mnt/ans/profiles/vgg16FrontEndDelay_vm2.pkl
+csv=/mnt/ans/results/baseline_20261207_171715_s3_600mhz.csv
+[nominal ] frame    1/1000 split  0 local     0.1ms offload   278.0ms server  257.3ms top1 0.0%
+[nominal ] frame   25/1000 split  0 local     0.1ms offload   160.1ms server  145.6ms top1 76.0%
+[nominal ] frame   50/1000 split  0 local     0.1ms offload   158.3ms server  143.4ms top1 78.0%
+[nominal ] frame   75/1000 split  1 local   264.4ms offload   431.9ms server  258.2ms top1 80.0%
+[nominal ] frame  100/1000 split  0 local     0.1ms offload   152.6ms server  137.8ms top1 76.0%
+[nominal ] frame  125/1000 split  0 local     0.1ms offload   159.4ms server  144.9ms top1 79.2%
+[nominal ] frame  150/1000 split  0 local     0.1ms offload   155.8ms server  141.2ms top1 78.7%
+[nominal ] frame  175/1000 split  0 local     0.1ms offload   157.4ms server  143.0ms top1 78.3%
+[nominal ] frame  200/1000 split  0 local     0.1ms offload   157.3ms server  142.5ms top1 78.5%
+[nominal ] frame  225/1000 split  0 local     0.1ms offload   154.9ms server  140.5ms top1 78.2%
+[nominal ] frame  250/1000 split  0 local     0.1ms offload   192.5ms server  177.9ms top1 77.2%
+[nominal ] frame  275/1000 split  0 local     0.1ms offload   155.2ms server  140.5ms top1 76.7%
+[nominal ] frame  300/1000 split  0 local     0.1ms offload   155.1ms server  140.2ms top1 77.0%
+[nominal ] frame  325/1000 split  0 local     0.1ms offload   164.1ms server  149.1ms top1 76.9%
+[nominal ] frame  350/1000 split  1 local   262.8ms offload   309.0ms server  136.8ms top1 75.4%
+[nominal ] frame  375/1000 split  0 local     0.1ms offload   157.2ms server  142.4ms top1 74.9%
+[nominal ] frame  400/1000 split  0 local     0.1ms offload   192.7ms server  178.1ms top1 74.0%
+[nominal ] frame  425/1000 split  0 local     0.1ms offload   163.3ms server  148.3ms top1 72.7%
+[nominal ] frame  450/1000 split  0 local     0.1ms offload   154.4ms server  139.9ms top1 72.2%
+[nominal ] frame  475/1000 split  0 local     0.1ms offload   162.9ms server  148.5ms top1 72.6%
+[nominal ] frame  500/1000 split  0 local     0.1ms offload   155.4ms server  140.6ms top1 71.8%
+[nominal ] frame  525/1000 split  0 local     0.1ms offload   438.6ms server  424.1ms top1 71.6%
+[nominal ] frame  550/1000 split  0 local     0.1ms offload   153.5ms server  139.1ms top1 71.8%
+[nominal ] frame  575/1000 split  0 local     0.1ms offload   153.6ms server  139.3ms top1 71.8%
+[nominal ] frame  600/1000 split  0 local     0.1ms offload   153.9ms server  138.8ms top1 71.2%
+[nominal ] frame  625/1000 split  0 local     0.1ms offload   161.6ms server  142.7ms top1 71.4%
+[nominal ] frame  650/1000 split  0 local     0.1ms offload   153.3ms server  139.0ms top1 71.4%
+[nominal ] frame  675/1000 split  0 local     0.1ms offload   152.6ms server  137.8ms top1 71.4%
+[nominal ] frame  700/1000 split  0 local     0.1ms offload   157.6ms server  143.0ms top1 71.4%
+[nominal ] frame  725/1000 split  0 local     0.1ms offload   153.1ms server  138.7ms top1 70.8%
+[nominal ] frame  750/1000 split  0 local     0.1ms offload   154.0ms server  139.6ms top1 71.2%
+[nominal ] frame  775/1000 split  0 local     0.1ms offload   153.0ms server  138.4ms top1 70.8%
+[nominal ] frame  800/1000 split  0 local     0.1ms offload   157.4ms server  142.2ms top1 71.0%
+[nominal ] frame  825/1000 split  0 local     0.1ms offload   157.9ms server  143.2ms top1 70.9%
+[nominal ] frame  850/1000 split  0 local     0.1ms offload   158.1ms server  143.4ms top1 70.6%
+[nominal ] frame  875/1000 split  0 local     0.1ms offload   155.2ms server  141.0ms top1 70.6%
+[nominal ] frame  900/1000 split  0 local     0.1ms offload   153.2ms server  138.5ms top1 70.6%
+[nominal ] frame  925/1000 split  0 local     0.1ms offload   154.6ms server  140.0ms top1 70.7%
+[nominal ] frame  950/1000 split  0 local     0.1ms offload   274.9ms server  260.4ms top1 71.1%
+[nominal ] frame  975/1000 split  0 local     0.1ms offload   154.9ms server  140.2ms top1 71.0%
+[nominal ] frame 1000/1000 split  0 local     0.1ms offload   150.0ms server  135.7ms top1 71.2%
+saved 1000 frames: /mnt/ans/results/baseline_20261207_171715_s3_600mhz.csv
+=== rep 3/3 scenario scenario_a
+/mnt/ans/ans/muLinUCB.py:77: RuntimeWarning: invalid value encountered in sqrt
+  temp_2 = self.alpha * np.sqrt((1 - L) * np.matmul(np.matmul(x_1.T, A_inv), x_2))
+forceSampleFrame: 4.0
+run_id=scenario_a_20261207_172303_s3_600mhz frames=1000 scenario=scenario_a bounds=(500, 750) ipc=True images=1000 profile=/mnt/ans/profiles/vgg16FrontEndDelay_vm2.pkl
+csv=/mnt/ans/results/scenario_a_20261207_172303_s3_600mhz.csv
+[nominal ] frame    1/1000 split  0 local     0.1ms offload   279.8ms server  258.1ms top1 0.0%
+[nominal ] frame   25/1000 split  0 local     0.1ms offload   165.7ms server  150.9ms top1 76.0%
+[nominal ] frame   50/1000 split  0 local     0.1ms offload   165.5ms server  147.0ms top1 78.0%
+[nominal ] frame   75/1000 split  0 local     0.1ms offload   155.3ms server  141.0ms top1 80.0%
+[nominal ] frame  100/1000 split  0 local     0.1ms offload   158.8ms server  144.2ms top1 76.0%
+[nominal ] frame  125/1000 split  0 local     0.1ms offload   178.6ms server  164.0ms top1 79.2%
+[nominal ] frame  150/1000 split  0 local     0.1ms offload   155.5ms server  139.7ms top1 78.7%
+[nominal ] frame  175/1000 split  0 local     0.1ms offload   154.4ms server  139.8ms top1 78.3%
+[nominal ] frame  200/1000 split  0 local     0.1ms offload   158.8ms server  144.0ms top1 78.5%
+[nominal ] frame  225/1000 split  0 local     0.1ms offload   157.4ms server  142.9ms top1 78.2%
+[nominal ] frame  250/1000 split  0 local     0.1ms offload   153.9ms server  139.6ms top1 77.2%
+[nominal ] frame  275/1000 split  0 local     0.1ms offload   155.7ms server  141.6ms top1 76.7%
+[nominal ] frame  300/1000 split  0 local     0.1ms offload   155.7ms server  139.9ms top1 77.0%
+[nominal ] frame  325/1000 split  0 local     0.1ms offload   159.6ms server  145.0ms top1 76.9%
+[nominal ] frame  350/1000 split  0 local     0.1ms offload   158.5ms server  143.4ms top1 75.4%
+[nominal ] frame  375/1000 split  0 local     0.1ms offload   156.4ms server  142.1ms top1 74.9%
+[nominal ] frame  400/1000 split  0 local     0.1ms offload   155.0ms server  140.2ms top1 74.0%
+[nominal ] frame  425/1000 split  0 local     0.1ms offload   159.2ms server  144.0ms top1 72.7%
+[nominal ] frame  450/1000 split  0 local     0.1ms offload   154.0ms server  139.4ms top1 72.2%
+[nominal ] frame  475/1000 split  0 local     0.1ms offload   153.3ms server  138.3ms top1 72.6%
+[nominal ] frame  500/1000 split  0 local     0.1ms offload   150.4ms server  135.8ms top1 71.8%
+[transition] frame 501 -> attack (ack=True, 0.12s)
+[attack  ] frame  525/1000 split  0 local     0.1ms offload   164.4ms server  144.7ms top1 71.6%
+[attack  ] frame  550/1000 split  0 local     0.3ms offload   166.2ms server  143.5ms top1 71.8%
+[attack  ] frame  575/1000 split  0 local     0.2ms offload   177.4ms server  155.1ms top1 71.8%
+[attack  ] frame  600/1000 split  0 local     0.2ms offload   169.3ms server  147.0ms top1 71.2%
+[attack  ] frame  625/1000 split  0 local     0.2ms offload   169.3ms server  146.3ms top1 71.4%
+[attack  ] frame  650/1000 split  0 local     0.2ms offload   167.5ms server  147.0ms top1 71.4%
+[attack  ] frame  675/1000 split  0 local     0.2ms offload   173.5ms server  148.5ms top1 71.4%
+[attack  ] frame  700/1000 split  0 local     0.2ms offload   168.2ms server  146.4ms top1 71.4%
+[attack  ] frame  725/1000 split  0 local     0.2ms offload   171.7ms server  148.4ms top1 70.8%
+[attack  ] frame  750/1000 split  0 local     0.3ms offload   170.5ms server  146.3ms top1 71.2%
+[transition] frame 751 -> recovery (ack=True, 0.19s)
+[recovery] frame  775/1000 split  0 local     0.1ms offload   159.2ms server  144.8ms top1 70.8%
+[recovery] frame  800/1000 split  0 local     0.1ms offload   155.4ms server  140.5ms top1 71.0%
+[recovery] frame  825/1000 split  0 local     0.1ms offload   155.3ms server  140.9ms top1 70.9%
+[recovery] frame  850/1000 split  0 local     0.1ms offload   156.8ms server  142.3ms top1 70.6%
+[recovery] frame  875/1000 split  0 local     0.1ms offload   153.3ms server  139.0ms top1 70.6%
+[recovery] frame  900/1000 split  0 local     0.1ms offload   155.3ms server  140.8ms top1 70.6%
+[recovery] frame  925/1000 split  0 local     0.1ms offload   153.2ms server  139.0ms top1 70.7%
+[recovery] frame  950/1000 split  0 local     0.1ms offload   153.9ms server  139.2ms top1 71.1%
+[recovery] frame  975/1000 split  0 local     0.1ms offload   156.4ms server  142.2ms top1 71.0%
+[recovery] frame 1000/1000 split  0 local     0.1ms offload   155.3ms server  140.4ms top1 71.2%
+saved 1000 frames: /mnt/ans/results/scenario_a_20261207_172303_s3_600mhz.csv
+=== rep 3/3 scenario scenario_b
+/mnt/ans/ans/muLinUCB.py:77: RuntimeWarning: invalid value encountered in sqrt
+  temp_2 = self.alpha * np.sqrt((1 - L) * np.matmul(np.matmul(x_1.T, A_inv), x_2))
+forceSampleFrame: 4.0
+run_id=scenario_b_20261207_172855_s3_600mhz frames=1000 scenario=scenario_b bounds=(200, 800) ipc=True images=1000 profile=/mnt/ans/profiles/vgg16FrontEndDelay_vm2.pkl
+csv=/mnt/ans/results/scenario_b_20261207_172855_s3_600mhz.csv
+[nominal ] frame    1/1000 split  0 local     0.1ms offload   276.0ms server  255.9ms top1 0.0%
+[nominal ] frame   25/1000 split  0 local     0.1ms offload   202.1ms server  186.8ms top1 76.0%
+[nominal ] frame   50/1000 split  1 local   268.5ms offload   334.2ms server  163.8ms top1 78.0%
+[nominal ] frame   75/1000 split  0 local     0.1ms offload   150.9ms server  136.2ms top1 80.0%
+[nominal ] frame  100/1000 split  0 local     0.1ms offload   206.2ms server  191.3ms top1 76.0%
+[nominal ] frame  125/1000 split  0 local     0.1ms offload   158.8ms server  144.6ms top1 79.2%
+[nominal ] frame  150/1000 split  0 local     0.1ms offload   152.3ms server  137.5ms top1 78.7%
+[nominal ] frame  175/1000 split  0 local     0.1ms offload   156.2ms server  141.8ms top1 78.3%
+[nominal ] frame  200/1000 split  0 local     0.1ms offload   150.3ms server  135.5ms top1 78.5%
+[transition] frame 201 -> attack (ack=True, 0.07s)
+[attack  ] frame  225/1000 split  0 local     0.1ms offload   166.8ms server  144.1ms top1 78.2%
+[attack  ] frame  250/1000 split  0 local     0.2ms offload   172.7ms server  148.9ms top1 77.2%
+[attack  ] frame  275/1000 split  0 local     0.2ms offload   159.1ms server  136.0ms top1 76.7%
+[attack  ] frame  300/1000 split  0 local     0.2ms offload   157.0ms server  134.4ms top1 77.0%
+[attack  ] frame  325/1000 split  0 local     0.2ms offload   167.0ms server  141.6ms top1 76.9%
+[attack  ] frame  350/1000 split  0 local     0.3ms offload   164.5ms server  138.3ms top1 75.4%
+[attack  ] frame  375/1000 split  1 local   399.6ms offload   394.0ms server  164.4ms top1 74.9%
+[attack  ] frame  400/1000 split  0 local     0.2ms offload   163.1ms server  142.4ms top1 74.0%
+[attack  ] frame  425/1000 split  0 local     0.2ms offload   158.1ms server  135.0ms top1 72.7%
+[attack  ] frame  450/1000 split  0 local     0.1ms offload   157.9ms server  138.1ms top1 72.2%
+[attack  ] frame  475/1000 split  0 local     0.2ms offload   202.5ms server  182.3ms top1 72.6%
+[attack  ] frame  500/1000 split  0 local     0.3ms offload   477.9ms server  457.9ms top1 71.8%
+[attack  ] frame  525/1000 split  0 local     0.2ms offload   200.9ms server  180.8ms top1 71.6%
+[attack  ] frame  550/1000 split  0 local     0.3ms offload   170.4ms server  148.4ms top1 71.8%
+[attack  ] frame  575/1000 split  0 local     0.2ms offload   157.1ms server  136.3ms top1 71.8%
+[attack  ] frame  600/1000 split  0 local     0.2ms offload   157.4ms server  136.7ms top1 71.2%
+[attack  ] frame  625/1000 split  0 local     0.2ms offload   236.2ms server  213.1ms top1 71.4%
+[attack  ] frame  650/1000 split  0 local     0.2ms offload   167.1ms server  145.6ms top1 71.4%
+[attack  ] frame  675/1000 split  0 local     0.2ms offload   169.1ms server  147.3ms top1 71.4%
+[attack  ] frame  700/1000 split  0 local     0.2ms offload   155.0ms server  134.7ms top1 71.4%
+[attack  ] frame  725/1000 split  0 local     0.2ms offload   183.8ms server  160.6ms top1 70.8%
+[attack  ] frame  750/1000 split  0 local     0.2ms offload   156.5ms server  136.1ms top1 71.2%
+[attack  ] frame  775/1000 split  0 local     0.2ms offload   154.0ms server  133.7ms top1 70.8%
+[attack  ] frame  800/1000 split  0 local     0.3ms offload   293.2ms server  267.8ms top1 71.0%
+[transition] frame 801 -> recovery (ack=True, 0.20s)
+[recovery] frame  825/1000 split  0 local     0.1ms offload   155.7ms server  141.1ms top1 70.9%
+[recovery] frame  850/1000 split  0 local     0.1ms offload   152.4ms server  137.9ms top1 70.6%
+[recovery] frame  875/1000 split  0 local     0.1ms offload   157.0ms server  142.5ms top1 70.6%
+[recovery] frame  900/1000 split  0 local     0.1ms offload   156.5ms server  141.9ms top1 70.6%
+[recovery] frame  925/1000 split  0 local     0.1ms offload   149.5ms server  135.0ms top1 70.7%
+[recovery] frame  950/1000 split  0 local     0.1ms offload   160.9ms server  142.2ms top1 71.1%
+[recovery] frame  975/1000 split  0 local     0.1ms offload   149.2ms server  134.5ms top1 71.0%
+[recovery] frame 1000/1000 split  0 local     0.1ms offload   287.8ms server  272.6ms top1 71.2%
+saved 1000 frames: /mnt/ans/results/scenario_b_20261207_172855_s3_600mhz.csv
+=== rep 3/3 scenario scenario_c
+/mnt/ans/ans/muLinUCB.py:77: RuntimeWarning: invalid value encountered in sqrt
+  temp_2 = self.alpha * np.sqrt((1 - L) * np.matmul(np.matmul(x_1.T, A_inv), x_2))
+forceSampleFrame: 4.0
+run_id=scenario_c_20261207_173516_s3_600mhz frames=1000 scenario=scenario_c bounds=(200, 400) ipc=True images=1000 profile=/mnt/ans/profiles/vgg16FrontEndDelay_vm2.pkl
+csv=/mnt/ans/results/scenario_c_20261207_173516_s3_600mhz.csv
+[nominal ] frame    1/1000 split  0 local     0.1ms offload   382.1ms server  360.6ms top1 0.0%
+[nominal ] frame   25/1000 split  0 local     0.1ms offload   163.0ms server  144.3ms top1 76.0%
+[nominal ] frame   50/1000 split  0 local     0.1ms offload   159.6ms server  145.4ms top1 78.0%
+[nominal ] frame   75/1000 split  0 local     0.1ms offload   215.4ms server  200.7ms top1 80.0%
+[nominal ] frame  100/1000 split  0 local     0.1ms offload   155.8ms server  140.4ms top1 76.0%
+[nominal ] frame  125/1000 split  1 local   277.0ms offload   300.3ms server  131.6ms top1 79.2%
+[nominal ] frame  150/1000 split  0 local     0.1ms offload   326.9ms server  312.6ms top1 78.7%
+[nominal ] frame  175/1000 split  1 local   273.2ms offload   298.9ms server  132.9ms top1 78.3%
+[nominal ] frame  200/1000 split  1 local   272.6ms offload   295.4ms server  130.4ms top1 78.5%
+[transition] frame 201 -> attack (ack=True, 0.24s)
+[attack  ] frame  225/1000 split  0 local     0.2ms offload   157.6ms server  135.9ms top1 78.2%
+[attack  ] frame  250/1000 split  0 local     0.3ms offload   164.6ms server  139.4ms top1 77.2%
+[attack  ] frame  275/1000 split  0 local     0.2ms offload   166.0ms server  142.4ms top1 76.7%
+[attack  ] frame  300/1000 split  0 local     0.3ms offload   160.0ms server  133.2ms top1 77.0%
+[attack  ] frame  325/1000 split  0 local     0.2ms offload   414.8ms server  394.3ms top1 76.9%
+[attack  ] frame  350/1000 split  0 local     0.2ms offload   211.3ms server  189.0ms top1 75.4%
+[attack  ] frame  375/1000 split  0 local     0.3ms offload   268.4ms server  246.3ms top1 74.9%
+[attack  ] frame  400/1000 split  0 local     0.1ms offload   159.1ms server  137.8ms top1 74.0%
+[transition] frame 401 -> recovery (ack=True, 0.07s)
+[recovery] frame  425/1000 split  0 local     0.1ms offload   148.1ms server  133.7ms top1 72.7%
+[recovery] frame  450/1000 split  0 local     0.2ms offload   191.0ms server  175.4ms top1 72.2%
+[recovery] frame  475/1000 split  0 local     0.1ms offload   148.3ms server  134.0ms top1 72.6%
+[recovery] frame  500/1000 split  0 local     0.1ms offload   146.6ms server  131.6ms top1 71.8%
+[recovery] frame  525/1000 split  1 local   270.9ms offload   298.0ms server  131.8ms top1 71.6%
+[recovery] frame  550/1000 split  3 local  1554.6ms offload   193.6ms server  134.7ms top1 71.8%
+[recovery] frame  575/1000 split  0 local     0.1ms offload   146.0ms server  131.2ms top1 71.8%
+[recovery] frame  600/1000 split  1 local   272.8ms offload   287.5ms server  117.5ms top1 71.2%
+[recovery] frame  625/1000 split  0 local     0.1ms offload   145.3ms server  130.8ms top1 71.4%
+[recovery] frame  650/1000 split  1 local   270.9ms offload   317.0ms server  146.0ms top1 71.4%
+[recovery] frame  675/1000 split  0 local     0.1ms offload   148.7ms server  133.8ms top1 71.4%
+[recovery] frame  700/1000 split  0 local     0.1ms offload   147.7ms server  132.4ms top1 71.4%
+[recovery] frame  725/1000 split  0 local     0.1ms offload   145.4ms server  131.3ms top1 70.8%
+[recovery] frame  750/1000 split  0 local     0.1ms offload   145.5ms server  130.7ms top1 71.2%
+[recovery] frame  775/1000 split  0 local     0.1ms offload   146.8ms server  131.5ms top1 70.8%
+[recovery] frame  800/1000 split  0 local     0.1ms offload   146.9ms server  132.2ms top1 71.0%
+[recovery] frame  825/1000 split  0 local     0.1ms offload   148.9ms server  133.8ms top1 70.9%
+[recovery] frame  850/1000 split  0 local     0.1ms offload   148.5ms server  133.6ms top1 70.6%
+[recovery] frame  875/1000 split  0 local     0.1ms offload   158.3ms server  143.8ms top1 70.6%
+[recovery] frame  900/1000 split  0 local     0.1ms offload   220.6ms server  205.6ms top1 70.6%
+[recovery] frame  925/1000 split  0 local     0.1ms offload   165.0ms server  150.2ms top1 70.7%
+[recovery] frame  950/1000 split  0 local     0.1ms offload   150.9ms server  136.5ms top1 71.1%
+[recovery] frame  975/1000 split  0 local     0.1ms offload   149.8ms server  135.2ms top1 71.0%
+[recovery] frame 1000/1000 split  0 local     0.1ms offload   153.0ms server  138.1ms top1 71.2%
+saved 1000 frames: /mnt/ans/results/scenario_c_20261207_173516_s3_600mhz.csv
