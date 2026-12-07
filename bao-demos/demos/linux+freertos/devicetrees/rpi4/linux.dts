@@ -153,7 +153,7 @@
     chosen {
         stdout-path = "serial1:115200n8";
         /* VM3 (attack): console redirected to tty1 (silent/headless) so VM2 owns ttyAMA1 exclusively */
-        bootargs = "console=tty1 clk_ignore_unused fw_devlink=permissive ip=dhcp vm_role=ataque";
+        bootargs = "console=tty1 clk_ignore_unused fw_devlink=permissive vm_role=ataque";
         linux,initrd-start = <0x0 0x04000000>;
         linux,initrd-end   = <0x0 0x06000000>; /* SED_PLACEHOLDER */
     };

@@ -19,10 +19,13 @@ struct config config =
         CONFIG_HEADER
 
 #if SCENARIO == 12
-            .shmemlist_size = 3,
+            .shmemlist_size = 2,
+        .shmemlist = (struct shmem[]){
+            [0] = { .size = 0x00010000 },
+            [1] = { .size = 0x00010000 },
+        },
 #else
             .shmemlist_size = ACTIVE_IPC_CHANNELS,
-#endif
         .shmemlist = (struct shmem[]){
 #if EXEC_VM_1
             [0] = { .size = 0x00010000 },  // Channel 0: VM0 <-> VM1
@@ -37,14 +40,12 @@ struct config config =
 #elif EXEC_VM_3 && !VM_2_IS_LINUX
             [0] = { .size = 0x00010000 },  // Channel 0: VM0 <-> VM3 (scenario 2)
 #endif
-#if SCENARIO == 12
-            [2] = { .size = 0x00010000 },  // Channel 2: VM2 <-> VM3 (Attack trigger)
-#endif
             // VM_2_IS_LINUX (scenarios 9/10/11): VM3 has no IPC channel.
 #if !EXEC_VM_1 && EXEC_VM_2 && !EXEC_VM_3
             [0] = { .size = 0x00010000 },  // Channel 0: VM0 <-> VM2 (scenario 9)
 #endif
         },
+#endif
 
         .vmlist_size = RUNNING_VMs,
         .vmlist =
@@ -96,6 +97,10 @@ struct config config =
                                       .interrupt_num = 1, .interrupts = (irqid_t[]){52}},
 #endif
                                      // VM_2_IS_LINUX (scn 9/10/11): no VM0<->VM3 channel.
+#if SCENARIO == 12
+                                     {.base = 0x70020000, .size = 0x00010000, .shmem_id = 0,
+                                      .interrupt_num = 1, .interrupts = (irqid_t[]){52}},
+#endif
 #if !EXEC_VM_1 && EXEC_VM_2 && !EXEC_VM_3
                                      {.base = 0x70020000, .size = 0x00010000, .shmem_id = 0,
                                       .interrupt_num = 1, .interrupts = (irqid_t[]){52}},
@@ -190,17 +195,13 @@ struct config config =
                 // -------------------
 #if VM_2_IS_LINUX
                 {
-                    .image = {.base_addr = 0x0,
+                    .image = {.base_addr = 0x80000000,
 
                               .load_addr = VM_IMAGE_OFFSET(vm_2_img),
                               .size = VM_IMAGE_SIZE(vm_2_img)},
 
-                    .entry = 0x0,
-#if CACHE_COLORING
-                    .colors = 0b100,  // single color: lean Linux fits in ~989MB/color
-#else
+                    .entry = 0x80000000,
                     .colors = 0b0,
-#endif
                     .cpu_affinity = 0b100,
 
                     .platform = {.cpu_num = 1,
@@ -208,14 +209,17 @@ struct config config =
                                  .region_num = 1,
                                  .regions =
                                      (struct vm_mem_region[]){
-                                         {.base = 0x0, .size = 0x40000000}},  // 1 GB (Python + PyTorch)
+                                         {.base = 0x80000000,
+                                          .size = 0x70000000,
+                                          .place_phys = true,
+                                          .phys = 0x80000000}},
 
 #if SCENARIO == 12
                                  .ipc_num = 2,
                                  .ipcs = (struct ipc[]){
-                                     {.base = 0x70000000, .size = 0x00010000, .shmem_id = 1,
+                                     {.base = 0x70000000, .size = 0x00010000, .shmem_id = 0,
                                       .interrupt_num = 1, .interrupts = (irqid_t[]){52}},
-                                     {.base = 0x70020000, .size = 0x00010000, .shmem_id = 2,
+                                     {.base = 0x70020000, .size = 0x00010000, .shmem_id = 1,
                                       .interrupt_num = 1, .interrupts = (irqid_t[]){53}}
                                  },
 #else
@@ -250,11 +254,11 @@ struct config config =
                                           .va = 0xfe215000,
                                           .size = 0x1000},
                                          {/* BCM2711 GENET v5 Gigabit Ethernet */
-                                          .pa = 0x7d580000,
-                                          .va = 0x7d580000,
+                                          .pa = 0xfd580000,
+                                          .va = 0xfd580000,
                                           .size = 0x10000,
                                           .interrupt_num = 2,
-                                          .interrupts = (irqid_t[]){157, 158}},
+                                          .interrupts = (irqid_t[]){189, 190}},
                                          {/* Arch timer interrupt */
                                           .interrupt_num = 1,
                                           .interrupts = (irqid_t[]){27}},
@@ -349,7 +353,7 @@ struct config config =
                                  .ipc_num = 1,
                                  .ipcs = (struct ipc[]){{.base = 0x70000000,
                                                          .size = 0x00010000,
-                                                         .shmem_id = 2, // Channel 2: VM2 <-> VM3
+                                                         .shmem_id = 1,
                                                          .interrupt_num = 1,
                                                          .interrupts = (irqid_t[]){52}}},
 #elif VM_2_IS_LINUX && EXEC_VM_3

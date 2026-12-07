@@ -37,6 +37,7 @@
 #include "tasks_project.h"
 #include "globals.h"
 #include "bench_concurrent.h"
+#include "regulation.h"
 
 QueueHandle_t xPmuQueue = NULL;
 volatile float g_label_atual = 0.0f;
@@ -75,7 +76,9 @@ int main(void) {
 
   // SCENARIO 11: VM0 also carries the concurrent benchmark background load
   // (2-3 benchmarks together, re-drawn continuously), next to the monitor.
+#if VM0_BENCH_LOAD
   bench_concurrent_start();
+#endif
 
   vTaskStartScheduler();
   while (1) {

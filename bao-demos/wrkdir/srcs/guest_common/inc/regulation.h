@@ -225,22 +225,18 @@
 #define SCENARIO_LABEL_BENCH 0
 #define SCENARIO_LABEL_ATTACK 1
 #define BENCHMARK_RANDOM 1
+#define VM0_BENCH_LOAD 1
 #define ACTIVE_IPC_CHANNELS 2 // VM0<->VM1 (bench) e VM0<->VM2 (boot)
 #elif SCENARIO == 12
-// Scenario 12: ANS Interactive / Manual Evaluation
-// VM0 (monitor FreeRTOS) + VM1 (benchmarks FreeRTOS) +
-// VM2 (Linux, ANS split inference + controller + CSV logger and PC sync) +
-// VM3 (Linux, idle standby for manual contention injection via terminal).
-// No attacks run automatically at boot. All experiments triggered manually.
 #define EXEC_VM_0 1
-#define EXEC_VM_1 1
+#define EXEC_VM_1 0
 #define EXEC_VM_2 1
 #define EXEC_VM_3 1
 #define VM_2_IS_LINUX 1
 #define SCENARIO_LABEL_BENCH 0
 #define SCENARIO_LABEL_ATTACK 0
 #define BENCHMARK_RANDOM 0
-#define ACTIVE_IPC_CHANNELS 2 // VM0<->VM1 (bench) and VM0<->VM2 (boot)
+#define ACTIVE_IPC_CHANNELS 1
 #else
 #error "SCENARIO deve ser 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 ou 12"
 #endif
@@ -252,6 +248,10 @@
 
 #ifndef VM_2_IS_LINUX
 #define VM_2_IS_LINUX 0
+#endif
+
+#ifndef VM0_BENCH_LOAD
+#define VM0_BENCH_LOAD 0
 #endif
 
 #define VM_QNT 4
