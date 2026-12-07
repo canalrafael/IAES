@@ -1,65 +1,81 @@
 #!/usr/bin/env python3
-import time
+import argparse
+import json
+import os
+import platform
 import pickle
+import time
+
 import torch
 import torchvision.transforms as transforms
 from PIL import Image
-from models.vgg16 import vgg16
 
-def profile_vgg16(num_trials=30, image_path='models/Golden_Retriever_Hund_Dog.jpg'):
-    print('=== ANS VGG-16 Frontend Delay Profiler (Native Bao VM2) ===')
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    print('Target device:', device)
+from models.vgg16 import load_vgg16
 
-    # 22 partition points (0 to 21 intermediate, 22 full local)
+
+def parse_args():
+    parser = argparse.ArgumentParser(description='Profile VGG16 front-end delay per partition point')
+    parser.add_argument('--weights', default='/mnt/ans/weights/vgg16-397923af.pth')
+    parser.add_argument('--image', default='models/Golden_Retriever_Hund_Dog.jpg')
+    parser.add_argument('--trials', type=int, default=10)
+    parser.add_argument('--warmup', type=int, default=2)
+    parser.add_argument('--out', default='/mnt/ans/profiles/vgg16FrontEndDelay_vm2.pkl')
+    parser.add_argument('--tag', default='')
+    return parser.parse_args()
+
+
+def profile_vgg16(args):
+    torch.set_num_threads(1)
     total_actions = 23
     delays = [0.0] * total_actions
+    trials = {0: [0.0]}
 
-    print('Loading VGG-16 model...')
-    model = vgg16(pretrained=False) # architecture only
-    model.eval()
-    model.to(device)
-
-    # Transform input
+    model = load_vgg16(args.weights)
     transform = transforms.Compose([
         transforms.Resize(256),
         transforms.CenterCrop(224),
         transforms.ToTensor(),
         transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
     ])
-    raw_img = Image.open(image_path)
-    input_tensor = transform(raw_img).unsqueeze(0).to(device)
+    input_tensor = transform(Image.open(args.image).convert('RGB')).unsqueeze(0)
 
-    print(f'Starting profiling across {total_actions} split points ({num_trials} trials each)...')
+    print('profiling %d partitions, %d trials each (+%d warmup)' % (total_actions - 1, args.trials, args.warmup))
+    with torch.inference_mode():
+        for action in range(1, total_actions):
+            times = []
+            for i in range(args.warmup + args.trials):
+                t0 = time.perf_counter()
+                if action == total_actions - 1:
+                    model(input_tensor)
+                else:
+                    model(input_tensor, server=False, partition=action)
+                if i >= args.warmup:
+                    times.append(time.perf_counter() - t0)
+            delays[action] = sum(times) / len(times)
+            trials[action] = times
+            print('partition %2d: mean %8.2f ms  min %8.2f ms  max %8.2f ms' % (
+                action, delays[action] * 1e3, min(times) * 1e3, max(times) * 1e3))
 
-    # Warmup
-    for _ in range(5):
-        _ = model(input_tensor, server=False, partition=5)
-
-    # Split 0 is pure offload (0 ms local prefix computation)
-    delays[0] = 0.0
-
-    for action in range(1, total_actions):
-        trial_times = []
-        for _ in range(num_trials):
-            t0 = time.time()
-            if action == total_actions - 1:
-                _ = model(input_tensor)
-            else:
-                _ = model(input_tensor, server=False, partition=action)
-            t1 = time.time()
-            trial_times.append(t1 - t0)
-
-        # Drop first 5 as warmup, take mean of remaining
-        steady_times = trial_times[5:] if len(trial_times) > 5 else trial_times
-        avg_delay = sum(steady_times) / len(steady_times)
-        delays[action] = avg_delay
-        print(f'Partition {action:2d}: {avg_delay*1000:6.2f} ms')
-
-    output_path = 'models/vgg16FrontEndDelay.pkl'
-    with open(output_path, 'wb') as f:
+    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+    with open(args.out, 'wb') as f:
         pickle.dump(delays, f)
-    print(f'Done! Saved calibrated profiles directly to {output_path}')
+    stats_path = os.path.splitext(args.out)[0] + '.json'
+    with open(stats_path, 'w') as f:
+        json.dump({
+            'tag': args.tag,
+            'weights': args.weights,
+            'image': args.image,
+            'trials_per_partition': args.trials,
+            'warmup': args.warmup,
+            'torch': torch.__version__,
+            'machine': platform.machine(),
+            'partitions': {
+                str(a): {'mean_s': delays[a], 'min_s': min(t), 'max_s': max(t), 'trials_s': t}
+                for a, t in sorted(trials.items())
+            },
+        }, f, indent=2)
+    print('saved %s and %s' % (args.out, stats_path))
+
 
 if __name__ == '__main__':
-    profile_vgg16()
+    profile_vgg16(parse_args())

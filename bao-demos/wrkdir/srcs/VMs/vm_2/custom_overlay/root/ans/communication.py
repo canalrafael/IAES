@@ -39,9 +39,11 @@ class clientCommunication():
         self.host = host
         self.port = port
         self.s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        self.last_tx_bytes = 0
 
     def send_msg(self, msg):
         msg = encode_msg(msg)
+        self.last_tx_bytes = len(msg)
         self.s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self.s.settimeout(10.0)
         self.s.connect((self.host, self.port))

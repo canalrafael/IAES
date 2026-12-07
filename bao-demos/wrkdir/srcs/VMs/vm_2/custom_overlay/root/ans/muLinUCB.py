@@ -47,6 +47,7 @@ class muLinUCB():
 
         self.forceSamplingRate = 0.25
         self.forceSampleFrame = np.ceil(np.power(self.frameNum, self.forceSamplingRate))
+        self.last_estimates = []
         print('forceSampleFrame:', self.forceSampleFrame)
 
     def updateDoublingTrickFrameNum(self, current_frame):
@@ -76,6 +77,8 @@ class muLinUCB():
             temp_2 = self.alpha * np.sqrt((1 - L) * np.matmul(np.matmul(x_1.T, A_inv), x_2))
 
             estimate_delay.append(temp_1 - temp_2 + self.frontDelay[action_index])
+
+        self.last_estimates = [float(np.asarray(e).reshape(-1)[0]) for e in estimate_delay]
 
         if current_frame % self.forceSampleFrame == 0:
             estimate_action = estimate_delay.index(min(estimate_delay[0:-1]))

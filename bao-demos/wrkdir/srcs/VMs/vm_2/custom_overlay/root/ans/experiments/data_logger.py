@@ -1,95 +1,82 @@
-"""
-Data Logger & Telemetry Module for ANS Split Inference Experiments
-==================================================================
-Captures frame-by-frame metrics on the Raspberry Pi client and enables:
-1. Local CSV logging on the Raspberry Pi.
-2. Real-time telemetry streaming to the edge server.
-3. Automatic end-of-experiment file synchronization to the PC.
-"""
-
 import csv
+import json
 import os
-import time
-from typing import Dict, Any, Optional
+
+
+FIELDNAMES = [
+    'run_id',
+    'frame',
+    'wall_ts',
+    'phase',
+    'contention_req',
+    'contention_ack',
+    'partition',
+    'forced_sample',
+    'est_delay_s',
+    'front_profile_s',
+    'local_delay_s',
+    'offload_delay_s',
+    'server_compute_s',
+    'e2e_s',
+    'tx_bytes',
+    'offload_retries',
+    'gt_class',
+    'pred_top1',
+    'top1_ok',
+    'top5_ok',
+    'image',
+]
+
+FLOAT_FIELDS = {
+    'est_delay_s': 6,
+    'front_profile_s': 6,
+    'local_delay_s': 6,
+    'offload_delay_s': 6,
+    'server_compute_s': 6,
+    'e2e_s': 6,
+    'wall_ts': 3,
+}
 
 
 class ExperimentLogger:
-    def __init__(self, experiment_name: str, output_dir: str = 'experiments/data', total_frames: int = 1000):
-        self.experiment_name = experiment_name
+    def __init__(self, run_id, output_dir):
+        self.run_id = run_id
         self.output_dir = output_dir
-        self.total_frames = total_frames
         os.makedirs(self.output_dir, exist_ok=True)
-
-        timestamp_str = time.strftime("%Y%m%d_%H%M%S")
-        self.filename = f"{experiment_name}_{timestamp_str}.csv"
-        self.filepath = os.path.join(self.output_dir, self.filename)
-
-        self.fieldnames = [
-            'frame',
-            'timestamp',
-            'scenario',
-            'phase',
-            'attack_type',
-            'partition',
-            'offload_delay_s',
-            'local_delay_s',
-            'end_to_end_s',
-            'avg_end_to_end_s',
-            'is_key_frame',
-            'is_forced_sampling'
-        ]
-
-        self.csv_file = open(self.filepath, 'w', newline='', encoding='utf-8')
-        self.writer = csv.DictWriter(self.csv_file, fieldnames=self.fieldnames)
+        self.csv_path = os.path.join(self.output_dir, run_id + '.csv')
+        self.meta_path = os.path.join(self.output_dir, run_id + '.json')
+        self.csv_file = open(self.csv_path, 'w', newline='', encoding='utf-8')
+        self.writer = csv.DictWriter(self.csv_file, fieldnames=FIELDNAMES)
         self.writer.writeheader()
         self.csv_file.flush()
+        self.rows = 0
 
-        self.records = []
-        self.total_time = 0.0
-
-    def log_frame(
-        self,
-        frame: int,
-        scenario: str,
-        phase: str,
-        attack_type: str,
-        partition: int,
-        offload_delay_s: float,
-        local_delay_s: float,
-        is_key_frame: bool = False,
-        is_forced_sampling: bool = False
-    ) -> Dict[str, Any]:
-        """Logs a single frame inference record."""
-        end_to_end_s = local_delay_s + offload_delay_s
-        self.total_time += end_to_end_s
-        avg_end_to_end_s = self.total_time / frame
-
-        record = {
-            'frame': frame,
-            'timestamp': round(time.time(), 4),
-            'scenario': scenario,
-            'phase': phase,
-            'attack_type': attack_type,
-            'partition': int(partition),
-            'offload_delay_s': round(float(offload_delay_s), 4),
-            'local_delay_s': round(float(local_delay_s), 4),
-            'end_to_end_s': round(float(end_to_end_s), 4),
-            'avg_end_to_end_s': round(float(avg_end_to_end_s), 4),
-            'is_key_frame': int(is_key_frame),
-            'is_forced_sampling': int(is_forced_sampling)
-        }
-
+    def log_frame(self, **record):
+        record['run_id'] = self.run_id
+        for key, digits in FLOAT_FIELDS.items():
+            if key in record and record[key] is not None:
+                record[key] = round(float(record[key]), digits)
+        for key in ('contention_req', 'contention_ack', 'forced_sample', 'top1_ok', 'top5_ok'):
+            if key in record:
+                record[key] = int(bool(record[key]))
         self.writer.writerow(record)
         self.csv_file.flush()
-        self.records.append(record)
-        return record
+        self.rows += 1
 
-    def close(self) -> str:
-        """Closes the CSV file and returns its content as a string for synchronization."""
+    def write_meta(self, meta):
+        with open(self.meta_path, 'w', encoding='utf-8') as f:
+            json.dump(meta, f, indent=2, sort_keys=True)
+
+    def close(self):
         if not self.csv_file.closed:
+            self.csv_file.flush()
+            os.fsync(self.csv_file.fileno())
             self.csv_file.close()
 
-        with open(self.filepath, 'r', encoding='utf-8') as f:
-            content = f.read()
-
-        return content
+    def read_files(self):
+        out = {}
+        for path in (self.csv_path, self.meta_path):
+            if os.path.exists(path):
+                with open(path, 'r', encoding='utf-8') as f:
+                    out[os.path.basename(path)] = f.read()
+        return out

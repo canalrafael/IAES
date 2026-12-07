@@ -1,7 +1,7 @@
 import torch.nn as nn
 import torch
 
-__all__ = ['Vgg16', 'vgg16']
+__all__ = ['Vgg16', 'vgg16', 'load_vgg16']
 
 class Vgg16(nn.Module):
     def __init__(self, num_classes=1000, init_weights=True):
@@ -232,6 +232,14 @@ class Vgg16(nn.Module):
             elif isinstance(m, nn.Linear):
                 nn.init.normal_(m.weight, 0, 0.01)
                 nn.init.constant_(m.bias, 0)
+
+
+def load_vgg16(weights_path, num_classes=1000):
+    model = Vgg16(num_classes, init_weights=False)
+    state_dict = torch.load(weights_path, map_location='cpu', weights_only=True)
+    model.load_state_dict(state_dict)
+    model.eval()
+    return model
 
 
 def vgg16(num_classes=1000, pretrained=True, progress=True):

@@ -1,223 +1,301 @@
-"""
-ANS 1000-Frame Stress & Adaptation Experiment Harness (Bao Hypervisor Edition)
-=============================================================================
-Features:
-  - Dataset support: cycles through ImageNet validation images (or fallback sample).
-  - Accuracy tracking: evaluates Top-1 and Top-5 accuracy across nominal/attack/recovery.
-  - Inter-VM IPC synchronization: triggers memory contention on VM3 via Bao shared memory (0x70020000).
-  - Telemetry & auto-sync: writes local CSV and uploads directly to PC edge server at completion.
-"""
-
 import argparse
 import os
+import pickle
+import platform
+import subprocess
 import sys
 import time
-import subprocess
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import numpy as np
 import torch
 
 from muLinUCB import muLinUCB
 from communication import clientCommunication
-from models.vgg16 import vgg16
-from client_camera_main import partitionInfo, load_obj
+from models.vgg16 import load_vgg16
+from partition_info import vgg_info
 from experiments.data_logger import ExperimentLogger
 from dataset_evaluator import DatasetEvaluator
 
 
+SCENARIOS = {
+    'baseline': None,
+    'scenario_a': (500, 750),
+    'scenario_b': (200, 800),
+    'scenario_c': (200, 400),
+}
+
+IPC_TOOL = '/root/ipc_signal'
+VM3_IPC_BASE = '0x70020000'
+TRIGGER_OFFSET = 0
+ACK_OFFSET = 4
+
+DEFAULT_PROFILES = [
+    '/mnt/ans/profiles/vgg16FrontEndDelay_vm2.pkl',
+    'models/vgg16FrontEndDelay.pkl',
+]
+
+
 def parse_args():
-    parser = argparse.ArgumentParser(description="ANS Split Inference Experiment on Bao Hypervisor")
-    parser.add_argument('--scenario', type=str, default='scenario_a', choices=['scenario_a', 'scenario_b', 'scenario_c'],
-                        help="Attack profile scenario (a: 500-250-250, b: 200-600-200, c: 200-200-600)")
-    parser.add_argument('--total_frames', type=int, default=1000, help="Total frames to execute (default: 1000)")
-    parser.add_argument('--host', type=str, default='192.168.2.1', help="Edge server IP address")
-    parser.add_argument('--port', type=int, default=5005, help="Edge server port")
-    parser.add_argument('--dataset_dir', type=str, default='models/dataset', help="Directory containing ImageNet validation images")
-    parser.add_argument('--use_ipc', action='store_true', default=True, help="Trigger VM3 memory contention via Bao IPC")
+    parser = argparse.ArgumentParser(description='ANS split inference experiment on Bao (VM2 client)')
+    parser.add_argument('--scenario', default='scenario_a', choices=sorted(SCENARIOS))
+    parser.add_argument('--total_frames', type=int, default=1000)
+    parser.add_argument('--host', default='192.168.2.1')
+    parser.add_argument('--port', type=int, default=5005)
+    parser.add_argument('--weights', default='/mnt/ans/weights/vgg16-397923af.pth')
+    parser.add_argument('--profile', default=None)
+    parser.add_argument('--dataset_dir', default='models/dataset')
+    parser.add_argument('--out_dir', default=None)
+    parser.add_argument('--seed', type=int, default=0)
+    parser.add_argument('--tag', default='')
+    parser.add_argument('--no_ipc', action='store_true')
+    parser.add_argument('--ack_timeout', type=float, default=5.0)
+    parser.add_argument('--net_retries', type=int, default=5)
+    parser.add_argument('--retry_wait', type=float, default=2.0)
+    parser.add_argument('--no_sync', action='store_true')
     return parser.parse_args()
 
 
-def set_vm3_contention_ipc(enable: bool):
-    """Signals VM3 via Bao IPC Channel 2 (mapped at 0x70020000 on VM2)."""
-    val = "1" if enable else "0"
-    ipc_tool = "/root/ipc_signal"
-    if os.path.exists(ipc_tool):
-        try:
-            # write offset 0 value (1=start, 0=stop)
-            subprocess.run([ipc_tool, "write", "0", val], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            print(f"[IPC-SIGNAL] Set VM3 contention trigger = {val}")
-        except Exception as e:
-            print(f"[IPC-SIGNAL WARNING] Could not write to IPC: {e}")
+def phase_bounds(scenario, total_frames):
+    bounds = SCENARIOS[scenario]
+    if bounds is None:
+        return None
+    scale = total_frames / 1000.0
+    return int(round(bounds[0] * scale)), int(round(bounds[1] * scale))
 
 
-def sync_to_server(host: str, port: int, filename: str, content: str):
-    """Sends synchronization packet to edge server to save CSV directly on the PC."""
-    print(f"\n[SYNC] Uploading {filename} to Edge Server ({host}:{port})...")
-    try:
+def phase_of(index, bounds):
+    if bounds is None or index < bounds[0]:
+        return 'nominal', False
+    if index < bounds[1]:
+        return 'attack', True
+    return 'recovery', False
+
+
+def ipc_call(*args):
+    env = dict(os.environ, IPC_BASE=VM3_IPC_BASE)
+    proc = subprocess.run([IPC_TOOL] + [str(a) for a in args], env=env,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          universal_newlines=True, timeout=5)
+    return proc.stdout.strip()
+
+
+def set_contention(enable, timeout):
+    want = '1' if enable else '0'
+    ipc_call('write', TRIGGER_OFFSET, want)
+    t0 = time.perf_counter()
+    while time.perf_counter() - t0 < timeout:
+        if ipc_call('read', ACK_OFFSET) == want:
+            return True, time.perf_counter() - t0
+        time.sleep(0.05)
+    return False, time.perf_counter() - t0
+
+
+def request(host, port, msg):
+    comm = clientCommunication(host, port)
+    comm.send_msg(msg)
+    reply = comm.receive_msg()
+    comm.close_channel()
+    return reply
+
+
+def offload(host, port, partition, tensor, retries, wait):
+    for attempt in range(retries + 1):
         comm = clientCommunication(host, port)
-        sync_packet = {
-            'type': 'SYNC_FILE',
-            'filename': filename,
-            'content': content
-        }
-        comm.send_msg(sync_packet)
-        ack = comm.receive_msg()
-        comm.close_channel()
-        print(f"[SYNC] Successfully synchronized to PC! Server reply: {ack}")
-        return True
-    except Exception as e:
-        print(f"[SYNC WARNING] Could not auto-sync to PC server ({e}). Data remains safely saved locally on Raspberry Pi.")
-        return False
+        try:
+            t1 = time.perf_counter()
+            comm.send_msg([partition, tensor])
+            reply = comm.receive_msg()
+            delay = time.perf_counter() - t1
+            comm.close_channel()
+            res, server_compute = reply
+            return res, server_compute, delay, comm.last_tx_bytes, attempt
+        except Exception as exc:
+            try:
+                comm.close_channel()
+            except Exception:
+                pass
+            if attempt == retries:
+                raise
+            print('offload failed (%r), retry %d/%d in %.0fs' % (exc, attempt + 1, retries, wait))
+            time.sleep(wait)
 
 
-def get_phase_info(scenario: str, frame_idx: int):
-    if scenario == 'scenario_a':
-        if frame_idx < 500:
-            return "Phase 1 - Nominal", False
-        elif frame_idx < 750:
-            return "Phase 2 - Attack", True
-        else:
-            return "Phase 3 - Recovery", False
-    elif scenario == 'scenario_b':
-        if frame_idx < 200:
-            return "Phase 1 - Nominal", False
-        elif frame_idx < 800:
-            return "Phase 2 - Attack", True
-        else:
-            return "Phase 3 - Recovery", False
-    elif scenario == 'scenario_c':
-        if frame_idx < 200:
-            return "Phase 1 - Nominal", False
-        elif frame_idx < 400:
-            return "Phase 2 - Attack", True
-        else:
-            return "Phase 3 - Recovery", False
-    return "Phase 1 - Nominal", False
+def load_profile(path):
+    candidates = [path] if path else DEFAULT_PROFILES
+    for candidate in candidates:
+        if candidate and os.path.exists(candidate):
+            with open(candidate, 'rb') as f:
+                return candidate, [float(x) for x in pickle.load(f)]
+    raise FileNotFoundError('no front-end delay profile found in %s' % candidates)
+
+
+def default_out_dir():
+    if os.path.isdir('/mnt/ans/results'):
+        return '/mnt/ans/results'
+    return os.path.join('experiments', 'data')
 
 
 def main():
     args = parse_args()
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    print("==================================================")
-    print(f"ANS Split Inference on Bao Hypervisor (VM2)")
-    print(f"Target Server: {args.host}:{args.port}")
-    print(f"Scenario: {args.scenario} | Total Frames: {args.total_frames}")
-    print(f"Execution Device: {device}")
-    print("==================================================")
+    use_ipc = not args.no_ipc and os.path.exists(IPC_TOOL)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
+    torch.set_num_threads(1)
 
-    # Initialize model
-    model = vgg16(pretrained=False)
-    model.eval()
-    model.to(device)
+    server_time = request(args.host, args.port, {'type': 'TIME'})['time']
+    mono0 = time.perf_counter()
 
-    # Load calibrated frontend delay profile
-    frontEndDelay = load_obj('models/vgg16FrontEndDelay')
-    mu_controller = muLinUCB(mu=0.25, layerInfo=partitionInfo, frontDelay=frontEndDelay)
+    def wall():
+        return server_time + (time.perf_counter() - mono0)
 
-    # Initialize dataset evaluator
-    evaluator = DatasetEvaluator(dataset_dir=args.dataset_dir)
-    print(f"[DATASET] Loaded {len(evaluator.image_files)} evaluation images.")
+    run_id = '%s_%s_s%d' % (args.scenario, time.strftime('%Y%m%d_%H%M%S', time.localtime(server_time)), args.seed)
+    if args.tag:
+        run_id += '_' + args.tag
 
-    # Initialize data logger
-    exp_name = f"ans_bao_memory_{args.scenario}"
-    logger = ExperimentLogger(experiment_name=exp_name, total_frames=args.total_frames)
-    print(f"[LOGGER] Local CSV output: {logger.filepath}")
+    model = load_vgg16(args.weights)
+    profile_path, front_delay = load_profile(args.profile)
+    controller = muLinUCB(mu=0.25, layerInfo=vgg_info, frontDelay=front_delay)
+    last_action = len(vgg_info) - 1
 
-    attack_active_last = False
-    current_doubling_frame = 0
+    evaluator = DatasetEvaluator(dataset_dir=args.dataset_dir, auto_download=False)
+    bounds = phase_bounds(args.scenario, args.total_frames)
+    logger = ExperimentLogger(run_id, args.out_dir or default_out_dir())
+
+    print('run_id=%s frames=%d scenario=%s bounds=%s ipc=%s images=%d profile=%s' % (
+        run_id, args.total_frames, args.scenario, bounds, use_ipc, len(evaluator.image_files), profile_path))
+    print('csv=%s' % logger.csv_path)
+
+    meta = {
+        'run_id': run_id,
+        'args': vars(args),
+        'use_ipc': use_ipc,
+        'phase_bounds': bounds,
+        'profile_path': profile_path,
+        'front_delay_profile_s': front_delay,
+        'python': sys.version.split()[0],
+        'torch': torch.__version__,
+        'numpy': np.__version__,
+        'machine': platform.machine(),
+        'num_images': len(evaluator.image_files),
+        'force_sample_frame_initial': float(controller.forceSampleFrame),
+        'start_wall': wall(),
+        'transitions': [],
+        'status': 'running',
+    }
+    logger.write_meta(meta)
+
+    contention_req = False
+    contention_ack = False
+    doubling_frame = 0
+    frames_done = 0
+
+    if use_ipc:
+        ok, waited = set_contention(False, args.ack_timeout)
+        meta['transitions'].append({'frame': 0, 'enable': False, 'ack': ok, 'wait_s': waited, 'wall': wall()})
 
     try:
-        for frame_idx in range(1, args.total_frames + 1):
-            phase_name, should_attack = get_phase_info(args.scenario, frame_idx)
+        with torch.inference_mode():
+            for index in range(args.total_frames):
+                frame = index + 1
+                phase, attack = phase_of(index, bounds)
 
-            # Inter-VM IPC Phase transitions
-            if should_attack and not attack_active_last:
-                print(f"\n>>> [TRANSITION] Entering {phase_name} at frame {frame_idx}! Triggering VM3 MEMHOG via IPC... <<<")
-                if args.use_ipc:
-                    set_vm3_contention_ipc(True)
-                attack_active_last = True
-            elif not should_attack and attack_active_last:
-                print(f"\n>>> [TRANSITION] Entering {phase_name} at frame {frame_idx}! Stopping VM3 MEMHOG via IPC... <<<")
-                if args.use_ipc:
-                    set_vm3_contention_ipc(False)
-                attack_active_last = False
+                if attack != contention_req:
+                    contention_req = attack
+                    if use_ipc:
+                        ok, waited = set_contention(attack, args.ack_timeout)
+                        contention_ack = attack if ok else (not attack)
+                    else:
+                        ok, waited = False, 0.0
+                    meta['transitions'].append({'frame': frame, 'enable': attack, 'ack': ok,
+                                                'wait_s': waited, 'wall': wall()})
+                    print('[transition] frame %d -> %s (ack=%s, %.2fs)' % (frame, phase, ok, waited))
 
-            # Doubling trick
-            current_doubling_frame += 1
-            if mu_controller.updateDoublingTrickFrameNum(current_doubling_frame):
-                current_doubling_frame = 0
+                doubling_frame += 1
+                if controller.updateDoublingTrickFrameNum(doubling_frame):
+                    doubling_frame = 0
 
-            # Get frame from dataset
-            input_tensor, ground_truth, img_path = evaluator.get_frame(frame_idx)
+                input_tensor, gt_class, img_path = evaluator.get_frame(frame)
 
-            # Controller selects partition point
-            is_key_frame = True # evaluate keyframe path
-            partition = mu_controller.getEstimationAction(is_key_frame, current_doubling_frame)
-            is_forced = (current_doubling_frame % mu_controller.forceSampleFrame == 0)
+                partition = controller.getEstimationAction(True, doubling_frame)
+                forced = (doubling_frame % controller.forceSampleFrame == 0)
+                est_delay = controller.last_estimates[partition]
 
-            # Local frontend execution
-            t_local_start = time.time()
-            if partition == len(partitionInfo) - 1:
-                # Full local inference
-                intermediate_output = model(input_tensor.to(device))
-                t_local_end = time.time()
-                local_delay = t_local_end - t_local_start
-                offload_delay = 0.0
-                res = intermediate_output
-            else:
-                intermediate_output = model(input_tensor.to(device), server=False, partition=partition)
-                t_local_end = time.time()
-                local_delay = t_local_end - t_local_start
+                t0 = time.perf_counter()
+                if partition == last_action:
+                    res = model(input_tensor)
+                    local_delay = time.perf_counter() - t0
+                    offload_delay = 0.0
+                    server_compute = 0.0
+                    tx_bytes = 0
+                    retries = 0
+                else:
+                    mid = model(input_tensor, server=False, partition=partition)
+                    local_delay = time.perf_counter() - t0
+                    res, server_compute, offload_delay, tx_bytes, retries = offload(
+                        args.host, args.port, partition, mid, args.net_retries, args.retry_wait)
+                    del mid
 
-                # Send intermediate tensor to edge server
-                data_to_server = [partition, intermediate_output.data.cpu()]
-                del intermediate_output
+                controller.updateA_b(partition, offload_delay)
 
-                t_offload_start = time.time()
-                communication = clientCommunication(args.host, args.port)
-                communication.send_msg(data_to_server)
-                res = communication.receive_msg()
-                communication.close_channel()
-                t_offload_end = time.time()
-                offload_delay = t_offload_end - t_offload_start
+                top1_ok, top5_ok, top1_acc, _ = evaluator.update_accuracy(res, gt_class)
+                pred_top1 = int(torch.argmax(res).item())
 
-            # Update bandit parameters
-            mu_controller.updateA_b(partition, offload_delay)
+                logger.log_frame(
+                    frame=frame,
+                    wall_ts=wall(),
+                    phase=phase,
+                    contention_req=contention_req,
+                    contention_ack=contention_ack,
+                    partition=partition,
+                    forced_sample=forced,
+                    est_delay_s=est_delay,
+                    front_profile_s=front_delay[partition],
+                    local_delay_s=local_delay,
+                    offload_delay_s=offload_delay,
+                    server_compute_s=server_compute,
+                    e2e_s=local_delay + offload_delay,
+                    tx_bytes=tx_bytes,
+                    offload_retries=retries,
+                    gt_class=gt_class,
+                    pred_top1=pred_top1,
+                    top1_ok=top1_ok,
+                    top5_ok=top5_ok,
+                    image=os.path.relpath(img_path, args.dataset_dir),
+                )
+                frames_done = frame
 
-            # Track classification accuracy
-            if isinstance(res, torch.Tensor):
-                is_top1, is_top5, top1_acc, top5_acc = evaluator.update_accuracy(res, ground_truth)
-            else:
-                top1_acc, top5_acc = 0.0, 0.0
-
-            # Log frame metrics
-            record = logger.log_frame(
-                frame=frame_idx,
-                scenario=args.scenario,
-                phase=phase_name,
-                attack_type="memory_contention_vm3",
-                partition=partition,
-                offload_delay_s=offload_delay,
-                local_delay_s=local_delay,
-                is_key_frame=is_key_frame,
-                is_forced_sampling=is_forced
-            )
-
-            if frame_idx % 25 == 0 or frame_idx == 1:
-                print(f"[{phase_name[:7]}] Frame {frame_idx:4d}/{args.total_frames} | Split: {partition:2d} | "
-                      f"Local: {local_delay*1000:6.1f}ms | Net+Srv: {offload_delay*1000:6.1f}ms | "
-                      f"Total: {(local_delay+offload_delay)*1000:6.1f}ms | Top1-Acc: {top1_acc:.1f}%")
-
+                if frame == 1 or frame % 25 == 0:
+                    print('[%-8s] frame %4d/%d split %2d local %7.1fms offload %7.1fms server %6.1fms top1 %.1f%%' % (
+                        phase, frame, args.total_frames, partition, local_delay * 1e3,
+                        offload_delay * 1e3, server_compute * 1e3, top1_acc))
+        meta['status'] = 'done'
     except KeyboardInterrupt:
-        print("\n[STOP] Experiment interrupted by user.")
+        meta['status'] = 'interrupted'
+        print('interrupted')
+    except Exception as exc:
+        meta['status'] = 'error: %r' % (exc,)
+        raise
     finally:
-        # Guarantee VM3 contention is turned off
-        if args.use_ipc:
-            set_vm3_contention_ipc(False)
-
-        csv_text = logger.close()
-        print(f"\n[DONE] Saved {len(logger.records)} frame records to local CSV: {logger.filepath}")
-
-        # Automatically sync full CSV to PC
-        sync_to_server(args.host, args.port, logger.filename, csv_text)
+        if use_ipc:
+            ok, waited = set_contention(False, args.ack_timeout)
+            meta['transitions'].append({'frame': frames_done, 'enable': False, 'ack': ok,
+                                        'wait_s': waited, 'wall': wall()})
+        logger.close()
+        meta['frames_done'] = frames_done
+        meta['end_wall'] = wall()
+        if evaluator.total_evaluated:
+            meta['top1_acc'] = 100.0 * evaluator.top1_correct / evaluator.total_evaluated
+            meta['top5_acc'] = 100.0 * evaluator.top5_correct / evaluator.total_evaluated
+        logger.write_meta(meta)
+        print('saved %d frames: %s' % (frames_done, logger.csv_path))
+        if not args.no_sync:
+            for name, content in logger.read_files().items():
+                try:
+                    request(args.host, args.port, {'type': 'SYNC_FILE', 'filename': name, 'content': content})
+                except Exception as exc:
+                    print('sync of %s failed: %r' % (name, exc))
 
 
 if __name__ == '__main__':

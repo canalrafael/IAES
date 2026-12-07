@@ -44,6 +44,10 @@ bao-demos/wrkdir/srcs/VMs/vm_2/custom_overlay/root/ipc_signal
 # Data / Logs
 data/*.txt
 data/*.csv
+data/ans/*
+!data/ans/20*/
+**/__pycache__/
+bao-demos/wrkdir/srcs/VMs/vm_2/custom_overlay/root/ans/experiments/data/
 data/csv_final/
 
 # Local toolchain
