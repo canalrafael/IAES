@@ -9,27 +9,32 @@ TARGET := $(wrkdir_demo_imgs)/$(NAME).bin
 wrkdir_src := $(ROOT_DIR)
 bao_demos ?= $(BAO_DEMOS)
 
-# VM2 is a lean Linux (buildroot default rootfs) that just boots to a shell and
-# signals VM0 that it is up. The model + controller is dropped in here later.
+buildroot_defcfg := $(BAO_DEMOS)/guests/linux/buildroot/aarch64-ans.config
+linux_load_base := 0x80000000
+
 include $(BAO_DEMOS)/guests/linux/make.mk
 
 BUILDROOT_DIR := $(buildroot_src)
-CC_ARM := $(BUILDROOT_DIR)/output/host/bin/aarch64-buildroot-linux-uclibc-gcc
+CC_ARM := $(BUILDROOT_DIR)/output/host/bin/aarch64-linux-gcc
 CUSTOM_OVERLAY := $(ROOT_DIR)/custom_overlay
 OVERLAY_DIR := $(CUSTOM_OVERLAY)/root
+STAGED_OVERLAY := $(ROOT_DIR)/build/overlay
+OVERLAY_STAMP := $(ROOT_DIR)/build/overlay.stamp
 
-# Only the lightweight boot-done signal to VM0.
 CUSTOM_APPS := $(OVERLAY_DIR)/ipc_signal
+OVERLAY_FILES := $(shell find $(CUSTOM_OVERLAY) -path $(OVERLAY_DIR)/ans -prune -o -type f -print)
 
-$(OVERLAY_DIR)/ipc_signal: $(OVERLAY_DIR)/ipc_signal.c | $(buildroot_image)
+$(OVERLAY_DIR)/ipc_signal: $(OVERLAY_DIR)/ipc_signal.c $(buildroot_defcfg) | $(buildroot_image)
 	$(CC_ARM) -O2 $< -o $@
 
-# Repack the rootfs with the VM2 overlay (ipc_signal + S99boot).
-$(BUILDROOT_DIR)/output/images/rootfs.cpio: $(CUSTOM_APPS) | $(buildroot_image)
-	$(MAKE) -C $(BUILDROOT_DIR) BR2_ROOTFS_OVERLAY="$(CUSTOM_OVERLAY)"
+$(OVERLAY_STAMP): $(CUSTOM_APPS) $(OVERLAY_FILES)
+	mkdir -p $(STAGED_OVERLAY)
+	rsync -a --delete --exclude /root/ans/ --exclude /root/ipc_signal.c $(CUSTOM_OVERLAY)/ $(STAGED_OVERLAY)/
+	touch $@
 
-# make.mk expects rootfs.cpio.gz, but buildroot generates rootfs.cpio without
-# compression. Generate the .gz from the .cpio.
+$(BUILDROOT_DIR)/output/images/rootfs.cpio: $(OVERLAY_STAMP) | $(buildroot_image)
+	$(MAKE) -C $(BUILDROOT_DIR) BR2_ROOTFS_OVERLAY="$(STAGED_OVERLAY)"
+
 $(buildroot_initrd): $(BUILDROOT_DIR)/output/images/rootfs.cpio
 	gzip -k -f $<
 
@@ -43,3 +48,4 @@ clean:
 	rm -f $(TARGET)
 	rm -f $(wrkdir_demo_imgs)/*.dtb
 	rm -f $(OVERLAY_DIR)/ipc_signal
+	rm -rf $(STAGED_OVERLAY) $(OVERLAY_STAMP)

@@ -23,8 +23,18 @@ int main(int argc, char *argv[]) {
     const char *cmd = argv[1];
     off_t offset = strtol(argv[2], NULL, 0);
 
-    if (offset < 0 || offset >= IPC_SIZE) {
+    if (offset < 0 || offset > IPC_SIZE - 4 || (offset & 3)) {
         printf("Invalid offset\n");
+        return 1;
+    }
+
+    off_t base = IPC_BASE_ADDR;
+    const char *base_env = getenv("IPC_BASE");
+    if (base_env && *base_env) {
+        base = (off_t)strtoul(base_env, NULL, 0);
+    }
+    if (base & (IPC_SIZE - 1)) {
+        printf("Invalid IPC_BASE\n");
         return 1;
     }
 
@@ -34,7 +44,7 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
-    void *map = mmap(NULL, IPC_SIZE, PROT_READ | PROT_WRITE, MAP_SHARED, fd, IPC_BASE_ADDR);
+    void *map = mmap(NULL, IPC_SIZE, PROT_READ | PROT_WRITE, MAP_SHARED, fd, base);
     if (map == MAP_FAILED) {
         perror("mmap");
         close(fd);

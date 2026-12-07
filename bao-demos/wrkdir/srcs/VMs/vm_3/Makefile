@@ -135,7 +135,9 @@ $(ATTACK_MODE_CFG): $(REGULATION_H)
 
 # --- RootFS rule ---
 
-$(BUILDROOT_DIR)/output/images/rootfs.cpio: $(CUSTOM_APPS) $(ATTACK_MODE_CFG) | $(BUILDROOT_DIR)
+OVERLAY_SCRIPTS := $(wildcard $(OVERLAY_DIR)/*.sh $(CUSTOM_OVERLAY)/etc/init.d/*)
+
+$(BUILDROOT_DIR)/output/images/rootfs.cpio: $(CUSTOM_APPS) $(ATTACK_MODE_CFG) $(OVERLAY_SCRIPTS) | $(BUILDROOT_DIR)
 	@echo ">> Repacking the Linux filesystem with the attacks..."
 	$(MAKE) -C $(BUILDROOT_DIR) BR2_ROOTFS_OVERLAY="$(CUSTOM_OVERLAY)"
 
