@@ -7,6 +7,7 @@ endif
 endif
 
 ARCH=aarch64
+LOADER_BASE?=0x0
 ifeq ($(ARCH), aarch64)
 CROSS_COMPILE?=aarch64-none-elf-
 OPTIONS=-mcmodel=large 
@@ -31,5 +32,5 @@ $(TARGET).bin: $(TARGET).elf
 	$(CROSS_COMPILE)objcopy -S -O binary $(TARGET).elf $(TARGET).bin
 
 $(TARGET).elf: $(ARCH).S $(IMAGE) $(INITRD) $(DTB) loader_$(ARCH).ld
-	$(CROSS_COMPILE)gcc -Wl,-build-id=none -nostdlib -T loader_$(ARCH).ld\
+	$(CROSS_COMPILE)gcc -Wl,-build-id=none -Wl,--defsym=LOADER_BASE=$(LOADER_BASE) -nostdlib -T loader_$(ARCH).ld\
 		-o $(TARGET).elf $(OPTIONS) $(ARCH).S -I. -D IMAGE=$(IMAGE) -D DTB=$(DTB) -D INITRD=$(INITRD)

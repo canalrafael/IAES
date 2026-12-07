@@ -13,7 +13,8 @@ $(linux_src):
 buildroot_repo:=https://github.com/buildroot/buildroot.git
 buildroot_version:=2022.11
 buildroot_src:=$(wrkdir_src)/buildroot-$(ARCH)-$(linux_version)
-buildroot_defcfg:=$(bao_demos)/guests/linux/buildroot/$(ARCH).config
+buildroot_defcfg?=$(bao_demos)/guests/linux/buildroot/$(ARCH).config
+linux_load_base?=0x0
 
 $(buildroot_src):
 	git clone --depth 1 --branch $(buildroot_version) $(buildroot_repo)\
@@ -36,10 +37,11 @@ define build-linux
 $(wrkdir_demo_imgs)/$(basename $(notdir $2)).dtb: $(strip $2) $(buildroot_initrd)
 	mkdir -p $$(dir $$@)
 	cp $$< $$@.tmp.dts
-	INITRD_END=$$$$(python3 -c "print(hex(0x4000000 + $$$$(stat -c %s $(buildroot_initrd))))"); \
+	INITRD_END=$$$$(python3 -c "print(hex($(linux_load_base) + 0x4000000 + $$$$(stat -c %s $(buildroot_initrd))))"); \
 	sed -i "s|linux,initrd-end.*|linux,initrd-end   = <0x0 $$$$INITRD_END>; /* SED_PLACEHOLDER */|g" $$@.tmp.dts
 	dtc $$@.tmp.dts > $$@
 $(strip $1): $(buildroot_image) $(wrkdir_demo_imgs)/$(basename $(notdir $2)).dtb $(buildroot_initrd) $(lloader_dir)/aarch64.S $(lloader_dir)/loader_aarch64.ld $(lloader_dir)/Makefile
 	$(MAKE) -C $(lloader_dir) ARCH=$(ARCH) IMAGE=$(buildroot_image)\
-		DTB=$(wrkdir_demo_imgs)/$(basename $(notdir $2)).dtb INITRD=$(buildroot_initrd) TARGET=$$(basename $$@)
+		DTB=$(wrkdir_demo_imgs)/$(basename $(notdir $2)).dtb INITRD=$(buildroot_initrd) TARGET=$$(basename $$@)\
+		LOADER_BASE=$(linux_load_base)
 endef
