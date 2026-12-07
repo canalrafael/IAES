@@ -177,7 +177,7 @@ void timer_arch_init(void) {
     pmu_init_registers();
 
     // Initialize the interference detector (zeroes internal ring buffers)
-    detector_init();
+    //detector_init();
 
     // Enable the EL2 physical timer
     uint32_t ctl = GENERIC_TIMER_ENABLE;
