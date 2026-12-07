@@ -7,7 +7,7 @@
 
 struct platform platform = {
     .cpu_num = 4,
-    .region_num = (RPI4_MEM_GB > 1) ? 2: 1,
+    .region_num = (RPI4_MEM_GB > 4) ? 3 : ((RPI4_MEM_GB > 1) ? 2 : 1),
     .regions =  (struct mem_region[]) {
         {   
             /* 
@@ -18,10 +18,21 @@ struct platform platform = {
             .base = 0x80000,
             .size = 0x40000000 - 0x80000 - 0x4c00000
         },
+#if RPI4_MEM_GB > 4
+        {
+            .base = 0x40000000,
+            .size = 0xFC000000ULL - 0x40000000
+        },
+        {
+            .base = 0x100000000ULL,
+            .size = (RPI4_MEM_GB - 4) * 0x40000000ULL
+        }
+#else
         {
             .base = 0x40000000,
             .size = ((RPI4_MEM_GB-1) * 0x40000000ULL) - 0x4000000
         }
+#endif
     },
 
     .console = {
